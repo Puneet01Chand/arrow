@@ -4,7 +4,7 @@ import Glass from '../fx/Glass.jsx'
 import { CLUB_TIERS, rupees } from '@/shared/catalogue.js'
 import { useSection, useInView } from '../lib/hooks.js'
 import { flags } from '../lib/scroll.js'
-import { api } from '../services/api.js'
+import { brand } from '@/data/brand'
 
 export default function Clubs() {
   const ref = useSection('clubs')
@@ -12,28 +12,18 @@ export default function Clubs() {
   const [form, setForm] = useState({ club: '', city: '', tubes: '25', email: '' })
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(null)
-  const [pending, setPending] = useState(false)
-  const [serverError, setServerError] = useState('')
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
-  const submit = async (e) => {
+  // No enquiry service is connected, so the request becomes an email to the shop.
+  const submit = (e) => {
     e.preventDefault()
-    if (pending) return
     const err = {}
     if (!form.club.trim()) err.club = 'Write the name of your club or academy.'
     if (!form.city.trim()) err.city = 'Write the city you play in.'
     if (!/^\S+@\S+\.\S+$/.test(form.email)) err.email = 'Write an email address, like coach@club.in.'
     setErrors(err)
-    setServerError('')
     if (Object.keys(err).length) return
-    setPending(true)
-    const res = await api.createClubEnquiry(form)
-    setPending(false)
-    if (!res.ok) {
-      setErrors(res.fields)
-      setServerError(res.message)
-      return
-    }
-    setSent({ ...form, id: res.data.id })
+    const body = `Club or academy: ${form.club}\nCity: ${form.city}\nTubes a month: about ${form.tubes}\nReply to: ${form.email}`
+    setSent({ ...form, href: `mailto:${brand.supportEmail}?subject=${encodeURIComponent('Club price request: ' + form.club)}&body=${encodeURIComponent(body)}` })
   }
   const field = (k, label, type = 'text', ac) => (
     <div className={`field ${errors[k] ? 'has-error' : ''}`}>
@@ -53,7 +43,7 @@ export default function Clubs() {
           <h2 id="clubs-title" className="h2">
             Bulk prices for clubs and academies
           </h2>
-          <p className="lede">Arrow Club shuttles by the box. The price per tube drops as the order grows.</p>
+          <p className="lede">Feather shuttles by the box. The price per tube drops as the order grows.</p>
           <ul className="tiers" ref={listRef}>
             {CLUB_TIERS.map((t, i) => (
               <motion.li
@@ -88,23 +78,21 @@ export default function Clubs() {
                   </select>
                 </div>
                 {field('email', 'Email', 'email', 'email')}
-                {serverError && (
-                  <p className="field__error" role="alert">
-                    {serverError}
-                  </p>
-                )}
-                <button type="submit" className="btn btn--primary btn--block" disabled={pending} aria-busy={pending}>
-                  {pending ? 'Sending…' : 'Request club prices'}
+                <button type="submit" className="btn btn--primary btn--block">
+                  Request club prices
                 </button>
               </motion.form>
             ) : (
               <motion.div key="sent" className="clubs__sent" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                <h3 className="clubs__form-title">Request sent for {sent.club}</h3>
+                <h3 className="clubs__form-title">Request ready for {sent.club}</h3>
                 <p>
-                  About {sent.tubes} tubes a month to {sent.city}. Arrow has the request, and the quote comes back to {sent.email}.
+                  About {sent.tubes} tubes a month to {sent.city}. Send the email and the quote comes back to {sent.email}.
                 </p>
+                <a className="btn btn--primary" href={sent.href}>
+                  Open the email
+                </a>
                 <button type="button" className="btn btn--ghost" onClick={() => setSent(null)}>
-                  Send another request
+                  Edit request
                 </button>
               </motion.div>
             )}

@@ -1,0 +1,7 @@
+/* Shared loading-only highlight. Content and badge animations remain independent. */
+.loading-shimmer { position:relative; overflow:hidden; isolation:isolate; border-radius:6px; background:#262626; }
+.loading-shimmer::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(100deg,transparent 15%,rgb(255 255 255 / 7%) 48%,transparent 80%); transform:translateX(-100%); animation:loading-shimmer-sweep 1.8s ease-in-out infinite; }
+@keyframes loading-shimmer-sweep { to { transform:translateX(100%); } }
+.loading-shimmer.skeleton-block { animation:none; background:#262626; }
+.asset-image-placeholder { position:absolute; inset:0; border-radius:inherit; pointer-events:none; }
+@media(prefers-reduced-motion:reduce) { .loading-shimmer::after { animation:none; display:none; } }

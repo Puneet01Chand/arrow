@@ -1,0 +1,5 @@
+.admin-save-feedback { display:flex; align-items:center; gap:10px; color:var(--admin-lime,#A6CE39); }
+.admin-save-spinner { flex-shrink:0; animation:admin-save-spin 1s linear infinite; }
+@keyframes admin-save-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { .admin-save-spinner { animation:none; } }
+.editor-form > fieldset.admin-save-fields { border:0; margin:0; padding:0; min-width:0; display:contents; }

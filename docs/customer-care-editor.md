@@ -1,0 +1,13 @@
+# Customer-care content management
+
+Admin → Customer Care (`/admin/customer-care`) manages the five existing footer pages: FAQs, Shipping & delivery, Returns & refunds, Privacy policy and Terms & conditions. The footer and sidebar continue to link to the existing `/help/*` routes.
+
+Each page has an editable title, optional description and ordered sections. FAQ sections are questions and answers. Policy sections support optional headings, paragraphs and bullet lists. Add, remove and reorder sections, switch between pages while retaining unsaved drafts, discard local changes, and choose **Save & publish**. Saving immediately publishes that page. Content is plain text rendered by React, never raw HTML.
+
+Firebase Realtime Database stores the records at `/arrowCatalogue/customerCare/{topic}` as `{content, revision, updatedAt}`. The initial five records preserve the existing published wording from `src/data/help.ts` and `published-policies.json`; the source content also remains the fallback for a page with no saved record. A database connection failure does not silently publish an older fallback. No ImageKit changes are required for these text pages.
+
+The protected `GET/POST /api/admin/customer-care` endpoint uses the existing signed admin cookie. Writes require same-origin JSON and server validation: five allowed page IDs, bounded titles/descriptions/body length, unique section IDs, required FAQ questions and answers, and at least one non-empty section. Empty policy headings are allowed for introductions. Metadata is generated on the server. The expected revision is checked inside the shared Firebase ETag transaction, so stale editor saves return 409 without overwriting another admin's changes. Other policy pages, product/catalogue edits, coupon/order/cart updates and workspace imports preserve the saved care pages.
+
+Public page content and metadata load from Firebase at request time with `connection()` and a per-render React cache. This keeps public titles/descriptions and page contents consistent and makes saved edits available on the next request without rebuilding the website. No authentication, checkout, footer link destinations or public theme was changed.
+
+Verification: `npx tsc --noEmit`, `npm run lint`, `npm run test:firebase` (including customer-care validation/revision/preservation checks), existing commerce/auth/upload suites and `npm run build`. Also verify signed-out and cross-origin saves fail, all five public pages load, and an admin edit appears publicly and survives reload. Any temporary verification text must be restored to the original content afterward.

@@ -167,7 +167,7 @@ function Traveler() {
   )
 }
 
-function CardStage({ id, variant, option, colour }) {
+function CardStage({ id, variant, option, colour, label }) {
   const g = useRef()
   const spin = useRef(Math.random() * 6)
   const hv = useRef(0)
@@ -190,17 +190,17 @@ function CardStage({ id, variant, option, colour }) {
       <Lights />
       <group ref={g}>
         <group>
-          <Shuttle variant={variant} option={option} colour={colour} />
+          <Shuttle variant={variant} option={option} colour={colour} label={label} />
         </group>
       </group>
     </>
   )
 }
 
-export function ProductView({ id, variant, option, colour, className }) {
+export function ProductView({ id, variant, option, colour, label, className }) {
   return (
     <View className={className} index={3}>
-      <CardStage id={id} variant={variant} option={option} colour={colour} />
+      <CardStage id={id} variant={variant} option={option} colour={colour} label={label} />
     </View>
   )
 }

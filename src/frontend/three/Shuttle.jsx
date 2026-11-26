@@ -93,7 +93,7 @@ function vaneGeometry(phi) {
 }
 
 export const Shuttle = forwardRef(function Shuttle(
-  { variant = 'tournament', option = '77', colour = 'Yellow', explodeRef, lagGroupRef, onAnchors },
+  { variant = 'tournament', option = '77', colour = 'Yellow', label, explodeRef, lagGroupRef, onAnchors },
   ref
 ) {
   const v = VARIANTS[variant]
@@ -116,7 +116,8 @@ export const Shuttle = forwardRef(function Shuttle(
     leather.needsUpdate = true
     leather.repeat.set(4, 1)
     const ink = variant === 'training' ? CAP_INK[option] || '#2C8A5E' : v.ink
-    const band = bandTexture(v.band(option), ink)
+    // A catalogue product prints its own range name on the band ("AR NO. 3  77").
+    const band = bandTexture(label ? `${label}${variant === 'training' ? '' : '  ' + option}` : v.band(option), ink)
     return {
       cork: new THREE.MeshStandardMaterial({ map: cm, color: v.cork, roughness: 0.95 }),
       cap: new THREE.MeshPhysicalMaterial({ map: leather, color: '#ffffff', roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.5 }),
@@ -148,7 +149,7 @@ export const Shuttle = forwardRef(function Shuttle(
             })
           : null,
     }
-  }, [variant, option, colour])
+  }, [variant, option, colour, label])
 
   const geo = useMemo(() => {
     const { corkR, corkTop, capTop, baseR, tipR, len, count, height } = DIM

@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { cleanProduct, readCatalogue, changeCatalogue } = require('/tmp/arrow-firebase-tests/lib/cloud-catalogue.js');
+const product = { slug:'test-paddle', name:'Test paddle', description:'A test product', category:'pickleball', price:500, compareAtPrice:800, image:'https://ik.imagekit.io/h7hysjvds/paddle.png', featured:true, popular:false, status:'active', addedAt:'2026-10-01T00:00:00.000Z', hasVariants:true, variants:[{id:'blue',label:'Blue',color:'#0066FF',stock:5,image:'https://ik.imagekit.io/h7hysjvds/blue.png'}] };
+test('cloud records preserve colours and image URLs without legacy inventory while stripping unknown fields',()=>{const clean=cleanProduct({...product,credential:'must not persist',variants:[{...product.variants[0],unknown:'discard'}]});const expected={...product,variants:product.variants.map(variant=>{const clean={...variant};delete clean.stock;return clean;})};assert.deepEqual(clean,expected);assert.deepEqual(readCatalogue({version:1,products:[clean]}),[expected]);});
+test('invalid cloud records and malformed data fail closed',()=>{for(const value of [{...product,slug:'../path'},{...product,price:-1},{...product,image:'javascript:alert(1)'}])assert.throws(()=>cleanProduct(value)); assert.deepEqual(readCatalogue(null),[]);assert.deepEqual(readCatalogue({version:1}),[]);assert.throws(()=>readCatalogue({version:2,products:[]}));assert.throws(()=>readCatalogue({version:1,products:[product,product]}));});
+test('create prevents collisions and edit preserves identity and date',()=>{const initial=changeCatalogue([],{action:'save',product});assert.equal(initial.length,1);assert.throws(()=>changeCatalogue(initial,{action:'save',product}),{status:409});const edited=changeCatalogue(initial,{action:'save',originalSlug:product.slug,product:{...product,name:'Updated',addedAt:'2020-01-01T00:00:00.000Z'}});assert.equal(edited[0].addedAt,initial[0].addedAt);assert.equal(edited[0].name,'Updated');assert.throws(()=>changeCatalogue(initial,{action:'save',originalSlug:'different',product}),{status:409});});
+test('migration preserves database records and can be repeated without duplicates',()=>{const other={...product,slug:'other-paddle'};const saved={...product,price:600};const imported=changeCatalogue([saved],{action:'import',products:[product,other]});assert.deepEqual(imported,[saved,cleanProduct(other)]);assert.deepEqual(changeCatalogue(imported,{action:'import',products:[product,other]}),imported);});
+test('archive changes only the target record and rejects missing products',()=>{const other={...product,slug:'other-paddle'};const archived=changeCatalogue([product,other],{action:'archive',slug:product.slug});assert.equal(archived[0].status,'archived');assert.deepEqual(archived[1],other);assert.throws(()=>changeCatalogue([],{action:'archive',slug:product.slug}),{status:404});});
+test('imports enforce duplicate and catalogue capacity limits',()=>{assert.throws(()=>changeCatalogue([],{action:'import',products:[product,product]}));const full=Array.from({length:200},(_,i)=>({...product,slug:`paddle-${i}`}));assert.throws(()=>changeCatalogue(full,{action:'save',product}));assert.throws(()=>changeCatalogue(full,{action:'import',products:[product]}));});
+
+test('product content and gallery survive cloud cleaning; empty RTDB information remains explicitly empty',()=>{
+  const original=cleanProduct({...product,images:[product.image+'?view=2'],tag:'New Arrival',information:{version:1,features:['Comfortable grip'],specifications:[['Origin','Japan']]}});
+  assert.equal(original.tag,'New Arrival');assert.deepEqual(original.information.features,['Comfortable grip']);assert.equal(original.images.length,1);
+  const empty=cleanProduct({...original,information:{version:1}});
+  assert.deepEqual(empty.information,{version:1,features:[],specifications:[]});
+  for(const information of [{version:1,features:['']},{version:1,specifications:[['','Japan']]},{version:1,specifications:[['Origin','Japan'],['origin','China']]}])assert.throws(()=>cleanProduct({...product,information}));
+  assert.throws(()=>cleanProduct({...product,images:['javascript:bad']}));assert.throws(()=>cleanProduct({...product,tag:'a'.repeat(41)}));
+});

@@ -5,10 +5,14 @@
 const sections = new Map() // id -> { el, top, height, order }
 const listeners = new Set()
 
-export const viewport = { w: window.innerWidth, h: window.innerHeight }
-export const pointer = { x: 0, y: 0, px: window.innerWidth / 2, py: window.innerHeight / 2, active: false }
+// The nav and footer import scrollToId on every store page, including during
+// server rendering, so everything that touches window waits for a browser.
+const browser = typeof window !== 'undefined'
+
+export const viewport = { w: browser ? window.innerWidth : 1440, h: browser ? window.innerHeight : 900 }
+export const pointer = { x: 0, y: 0, px: viewport.w / 2, py: viewport.h / 2, active: false }
 export const flags = {
-  reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  reduced: browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   intro: 0, // 0..1, the hero entrance after the loader
   introStart: 0,
   ready: false,
@@ -71,7 +75,7 @@ export const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t +
 export const easeOut = (t) => 1 - Math.pow(1 - t, 3)
 
 // pointer, normalised to -1..1
-window.addEventListener(
+if (browser) window.addEventListener(
   'pointermove',
   (e) => {
     pointer.px = e.clientX
@@ -88,14 +92,16 @@ const schedule = () => {
   cancelAnimationFrame(raf)
   raf = requestAnimationFrame(measure)
 }
-window.addEventListener('resize', schedule)
-window.addEventListener('load', schedule)
-if (document.fonts) document.fonts.ready.then(schedule)
-new ResizeObserver(schedule).observe(document.documentElement)
+if (browser) {
+  window.addEventListener('resize', schedule)
+  window.addEventListener('load', schedule)
+  if (document.fonts) document.fonts.ready.then(schedule)
+  new ResizeObserver(schedule).observe(document.documentElement)
 
-window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
-  flags.reduced = e.matches
-})
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
+    flags.reduced = e.matches
+  })
+}
 
 export function scrollToId(id) {
   const el = document.getElementById(id)

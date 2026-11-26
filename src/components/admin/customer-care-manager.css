@@ -1,0 +1,34 @@
+.admin-ui .customer-care-admin { display: grid; gap: 22px; }
+.admin-ui .customer-care-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+.admin-ui .customer-care-tabs button { display: inline-flex; gap: 10px; align-items: center; padding: 12px 16px; border: 1px solid var(--admin-border); border-radius: 6px; color: var(--admin-ink); background: var(--admin-surface-raised); font-size: 14px; }
+.admin-ui .customer-care-tabs button.active { border-color: var(--admin-lime); background: var(--admin-lime-soft); color: var(--admin-lime); }
+.admin-ui .customer-care-tabs small { font-size: 11px; }
+.admin-ui .customer-care-form { min-width: 0; }
+.admin-ui .customer-care-form label small { font-size: 12px; color: var(--admin-muted); font-weight: 400; }
+.admin-ui .customer-care-form textarea { line-height: 1.7; resize: vertical; }
+.admin-ui .customer-care-sections { display: grid; gap: 14px; }
+.admin-ui .customer-care-section { border: 1px solid var(--admin-border); border-radius: 7px; }
+.admin-ui .customer-care-section > summary { display: flex; gap: 14px; padding: 18px; cursor: pointer; color: var(--admin-ink); }
+.admin-ui .customer-care-section > summary span { color: var(--admin-lime); }
+.admin-ui .customer-care-section > summary strong { font-size: 15px; overflow-wrap: anywhere; }
+.admin-ui .customer-care-section-fields { display: grid; gap: 18px; padding: 0 18px 18px; }
+.admin-ui .customer-care-section-actions { display: flex; flex-wrap: wrap; gap: 18px; }
+.admin-ui .customer-care-actions { position: sticky; bottom: 12px; z-index: 2; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 8px; padding: 16px 18px; border: 1px solid var(--admin-border); border-radius: 8px; background: var(--admin-surface-raised); box-shadow: 0 -6px 18px rgb(0 0 0 / 12%); }
+.admin-ui .customer-care-save-status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; color: var(--admin-muted); }
+.admin-ui .customer-care-save-status svg { color: var(--admin-lime); flex-shrink: 0; }
+.admin-ui .customer-care-action-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+.admin-ui .customer-care-actions .button { min-height: 44px; padding: 10px 16px; font-size: 14px; line-height: 1.4; margin: 0; }
+.admin-ui .customer-care-error { background: #361c1a; border: 1px solid #6b3932; padding: 12px 14px; border-radius: 6px; color: #ffaba3; }
+@media(max-width:600px) {
+  .admin-ui .customer-care-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .admin-ui .customer-care-tabs button { padding: 10px; font-size: 13px; }
+  .admin-ui .customer-care-actions { bottom: 8px; padding: 12px; gap: 12px; }
+  .admin-ui .customer-care-save-status { width: 100%; }
+  .admin-ui .customer-care-action-buttons { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); width: 100%; margin: 0; }
+  .admin-ui .customer-care-actions .button { width: 100%; min-width: 0; padding: 10px 8px; font-size: 13px; white-space: normal; }
+}
+
+.admin-ui .customer-care-form .panel-heading { flex-wrap: wrap; gap: 12px; }
+.admin-ui .customer-care-section > summary svg { margin-left: auto; flex-shrink: 0; transition: transform 160ms ease; }
+.admin-ui .customer-care-section[open] > summary svg { transform: rotate(180deg); }
+@media(prefers-reduced-motion:reduce) { .admin-ui .customer-care-section > summary svg { transition: none; } }

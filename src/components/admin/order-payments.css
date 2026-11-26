@@ -1,0 +1,7 @@
+.admin-ui .admin-payment-badge { display: inline-block; padding: 5px 9px; border: 1px solid var(--admin-border); border-radius: 5px; color: var(--admin-muted); background: var(--admin-surface-raised); font-size: 12px; white-space: nowrap; }
+.admin-ui .admin-payment-details { padding: 16px; border: 1px solid var(--admin-border); border-radius: 6px; }
+.admin-ui .admin-payment-details p { margin-block: 10px; }
+.admin-ui .admin-payment-details dd { overflow-wrap: anywhere; }
+
+.admin-ui .admin-shell .admin-payment-badge[data-payment-status="captured"] { color: #86efac; background: rgb(34 197 94 / 12%); border-color: rgb(34 197 94 / 35%); }
+.admin-ui .admin-shell .admin-payment-badge:is([data-payment-status="cancelled"],[data-payment-status="failed"]) { color: #fca5a5; background: rgb(239 68 68 / 12%); border-color: rgb(239 68 68 / 35%); }

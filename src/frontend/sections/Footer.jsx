@@ -1,77 +1,91 @@
-import React, { useState } from 'react'
-import { Mark } from '../ui/Nav.jsx'
-import { scrollToId } from '../lib/scroll.js'
-import { api } from '../services/api.js'
+'use client'
 
-const COLS = [
-  ['Shop', [['shop', 'Arrow Tournament'], ['shop', 'Arrow Club'], ['shop', 'Arrow Training']]],
-  ['Guides', [['anatomy', 'Parts of a shuttle'], ['flight', 'How a shuttle flies'], ['speed', 'Speed guide'], ['craft', 'How a tube is made']]],
-  ['Clubs', [['clubs', 'Bulk prices'], ['clubs', 'Club price request']]],
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { Mark, useSectionLink } from '../ui/Nav.jsx'
+import { brand } from '@/data/brand'
+import { helpNavigation } from '@/data/help'
+import { categories as starterCategories } from '@/data/categories'
+import { useLocalStore } from '@/components/local/local-store'
+
+const GUIDES = [
+  ['/#anatomy', 'Parts of a shuttle'],
+  ['/#flight', 'How a shuttle flies'],
+  ['/#speed', 'Speed guide'],
+  ['/#craft', 'How a tube is made'],
+  ['/#clubs', 'Club prices'],
 ]
 
 export default function Footer() {
+  const { state } = useLocalStore()
+  const go = useSectionLink()
   const [email, setEmail] = useState('')
-  const [done, setDone] = useState('')
+  const [draft, setDraft] = useState('')
   const [err, setErr] = useState('')
-  const [pending, setPending] = useState(false)
-  const go = (id) => (e) => {
-    e.preventDefault()
-    scrollToId(id)
-  }
+  const shop = [...(state.categories ?? starterCategories).map((c) => [`/categories/${c.id}`, c.name]), ['/products', 'Shop everything']]
+  const help = [...helpNavigation.map(({ topic, label }) => [`/help/${topic}`, label]), ['/about', `About ${brand.name}`], ['/contact', 'Contact us']]
+  const cols = [
+    ['Shop', shop],
+    ['Guides', GUIDES],
+    ['Help', help],
+  ]
   return (
     <footer className="footer">
       <div className="wrap footer__grid">
         <div className="footer__brand">
-          <a href="#top" className="nav__logo" onClick={go('top')} aria-label="Arrow, back to top">
+          <Link href="/#top" className="nav__logo" onClick={go('/#top')} aria-label="Arrow, home">
             <Mark size={30} />
             <span className="nav__word">ARROW</span>
-          </a>
-          <p className="footer__about">Feather and nylon badminton shuttlecocks, by the tube and by the box.</p>
+          </Link>
+          <p className="footer__about">Feather and nylon badminton shuttlecocks by the tube, plus overgrips and replacement grips.</p>
           <p className="footer__contact">
-            Write to <a className="link" href="mailto:hello@arrow.example">hello@arrow.example</a>
+            Write to{' '}
+            <a className="link" href={`mailto:${brand.supportEmail}`}>
+              {brand.supportEmail}
+            </a>
           </p>
         </div>
-        {COLS.map(([title, links]) => (
+        {cols.map(([title, links]) => (
           <nav key={title} className="footer__col" aria-label={title}>
             <h3>{title}</h3>
             <ul>
-              {links.map(([id, label]) => (
-                <li key={label}>
-                  <a className="link" href={'#' + id} onClick={go(id)}>
+              {links.map(([href, label]) => (
+                <li key={href}>
+                  <Link className="link" href={href} onClick={go(href)}>
                     {label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </nav>
         ))}
+        {/* No mailing-list service is connected yet, so this prepares an email to the shop. */}
         <form
           className="footer__news"
           noValidate
-          onSubmit={async (e) => {
+          onSubmit={(e) => {
             e.preventDefault()
-            if (pending) return
             if (!/^\S+@\S+\.\S+$/.test(email)) return setErr('Write an email address, like you@club.in.')
             setErr('')
-            setPending(true)
-            const res = await api.subscribe(email)
-            setPending(false)
-            if (!res.ok) return setErr(res.fields.email ?? res.message)
-            setDone(res.data.email)
+            setDraft(`mailto:${brand.supportEmail}?subject=${encodeURIComponent('Restock emails')}&body=${encodeURIComponent(`Please add ${email} to the restock list.`)}`)
           }}
         >
           <h3>Restock emails</h3>
-          {done ? (
+          {draft ? (
             <p className="footer__done" role="status">
-              {done} is on the list for restocks and new speeds.
+              Your request is ready.{' '}
+              <a className="link" href={draft}>
+                Open it in your email app
+              </a>{' '}
+              and send it to join the list.
             </p>
           ) : (
             <>
               <label htmlFor="news-email">Email</label>
               <div className="footer__row">
                 <input id="news-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!err} aria-describedby={err ? 'news-err' : undefined} />
-                <button type="submit" className="btn btn--primary btn--sm" disabled={pending} aria-busy={pending}>
-                  {pending ? 'Adding…' : 'Subscribe'}
+                <button type="submit" className="btn btn--primary btn--sm">
+                  Subscribe
                 </button>
               </div>
               {err && (
@@ -84,8 +98,8 @@ export default function Footer() {
         </form>
       </div>
       <div className="wrap footer__base">
-        <p>© 2026 Arrow</p>
-        <p>Feather and nylon shuttlecocks, by the tube</p>
+        <p>© 2026 {brand.legalName}</p>
+        <p>Payments by Razorpay · UPI, cards, net banking and wallets</p>
       </div>
     </footer>
   )

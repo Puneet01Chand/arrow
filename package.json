@@ -1,34 +1,66 @@
 {
-  "name": "arrow-shuttle",
-  "version": "2.0.0",
+  "name": "arrow-store",
+  "version": "0.1.0",
   "private": true,
-  "description": "Arrow shuttlecock shop: Next.js App Router frontend with a server-side API layer.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "build:frontend": "FRONTEND_ONLY=1 next build"
-  },
-  "engines": {
-    "node": ">=20.9"
+    "test:local": "tsc --target ES2020 --module commonjs --strict --skipLibCheck --rootDir src --outDir /tmp/arrow-local-tests src/lib/local-commerce.ts src/lib/local-validation.ts src/lib/utils.ts src/lib/product-editor.ts src/lib/product-persistence.ts src/lib/firebase-database-url.ts src/data/products.ts && NODE_PATH=./node_modules node --test tests/local-commerce.test.mjs tests/product-editor.test.mjs tests/store-config.test.mjs",
+    "test:admin": "tsc --target ES2020 --module commonjs --strict --skipLibCheck --rootDir src --outDir /tmp/arrow-admin-tests src/lib/admin-session.ts src/lib/admin-order-link.ts src/lib/dashboard-analytics.ts && node --test tests/admin-session.test.mjs tests/admin-order-links.test.mjs tests/dashboard-analytics.test.mjs",
+    "test:uploads": "tsc --target ES2020 --module commonjs --esModuleInterop --strict --skipLibCheck --rootDir src --outDir .next/upload-tests src/lib/image-upload-validation.ts && node --test tests/image-upload.test.mjs",
+    "test:firebase": "tsc --target ES2020 --module commonjs --strict --skipLibCheck --resolveJsonModule --esModuleInterop --rootDir src --outDir /tmp/arrow-firebase-tests src/data/products.ts src/lib/cloud-catalogue.ts src/lib/cloud-commerce.ts src/lib/shopper-session.ts src/data/help.ts src/lib/phone-country.ts src/lib/cart-persistence.ts src/lib/cart-preview.ts src/lib/browser-cart.ts && NODE_PATH=./node_modules node --test tests/cloud-catalogue.test.mjs tests/cloud-commerce.test.mjs tests/customer-care.test.mjs tests/managed-categories.test.mjs tests/home-banners.test.mjs tests/phone-country.test.mjs tests/cart-persistence.test.mjs tests/browser-cart.test.mjs tests/checkout-refresh.test.mjs tests/page-motion.test.mjs tests/checkout-addresses-flow.test.mjs tests/carousel-interaction.test.mjs tests/public-catalogue.test.mjs",
+    "test:deferred-images": "tsc --target ES2020 --module commonjs --strict --skipLibCheck --outDir /tmp/arrow-image-tests src/lib/deferred-image.ts && node --test tests/deferred-image.test.mjs",
+    "test:customer-auth": "tsc -p tsconfig.customer-auth-tests.json && NODE_PATH=./node_modules node --test tests/customer-auth.test.mjs && node --test tests/firebase-admin-runtime.test.mjs",
+    "test:payments": "tsc --target ES2020 --module commonjs --strict --skipLibCheck --resolveJsonModule --esModuleInterop --rootDir src --outDir /tmp/arrow-payment-tests src/lib/razorpay-service.ts src/data/products.ts src/lib/payment-recovery.ts src/lib/order-notifications.ts src/lib/order-email-template.ts src/lib/resend-email.ts && NODE_PATH=./node_modules node --test tests/razorpay-payments.test.mjs tests/checkout-payment-flow.test.mjs tests/checkout-direct-payment.test.mjs tests/order-notifications.test.mjs tests/resend-email.test.mjs",
+    "test:receipts": "tsc --target ES2020 --module commonjs --esModuleInterop --strict --skipLibCheck --rootDir src --outDir /tmp/arrow-receipt-tests src/lib/order-receipt.ts src/lib/order-receipt-pdf.ts src/lib/customer-receipt-email.ts && NODE_PATH=./node_modules node --test tests/order-receipts.test.mjs"
   },
   "dependencies": {
+    "@imagekit/nodejs": "^7.12.1",
+    "@pdf-lib/fontkit": "^1.1.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@shadergradient/react": "^2.4.20",
     "animejs": "^4.5.0",
+    "firebase": "12.18.0",
+    "firebase-admin": "^14.5.0",
+    "libphonenumber-js": "^1.13.15",
+    "lucide-react": "^1.57.0",
     "motion": "^14.14.0",
     "next": "^16.4.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
+    "nodemailer": "^10.6.1",
+    "pdf-lib": "^1.17.1",
+    "razorpay": "^2.9.8",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "resend": "^6.39.0",
     "server-only": "^0.0.1",
-    "three": "^0.169.0",
-    "zod": "^4.6.7"
+    "sharp": "^0.35.5",
+    "three": "^0.169.0"
   },
   "devDependencies": {
-    "eslint": "^9.39.5",
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
     "eslint-config-next": "^16.4.6",
-    "raw-loader": "^4.0.2"
+    "raw-loader": "^4.0.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "@firebase/app": "0.16.1",
+    "@firebase/app-compat": "0.5.17",
+    "firebase-admin": {
+      "jwks-rsa": {
+        "jose": "5.10.0"
+      }
+    }
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

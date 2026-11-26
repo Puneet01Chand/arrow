@@ -1,0 +1,80 @@
+{
+  "faq": {
+    "title": "FAQs",
+    "description": "Speeds, shuttles, orders and delivery.",
+    "questions": [
+      {
+        "question": "Which shuttle speed should I buy?",
+        "answer": "Feather shuttles fly faster in warm air and at altitude, so the speed number balances that out. As a guide for your hall temperature:\n• 33 °C or warmer: speed 75–76\n• 27–32 °C: speed 76\n• 22–26 °C: speed 77\n• 17–21 °C: speed 78\n• below 17 °C: speed 78–79\nIn hill towns, choose one step slower. If you are unsure, start with speed 77."
+      },
+      {
+        "question": "What is the difference between AR No. 3, No. 7 and No. 9?",
+        "answer": "AR No. 3 uses premium A+ grade feather with top durability, for match play. AR No. 7 uses select-grade feather built for drills and practice sessions. AR No. 9 gives great flight and durability for multi-shuttle training feeds, which makes it the choice for coaches and academies."
+      },
+      {
+        "question": "Should I choose feather or nylon shuttlecocks?",
+        "answer": "Feather shuttles give the true flight and feel of competitive badminton. Nylon shuttles such as AR No. 3000 last much longer and suit club nights, beginners, juniors and outdoor play."
+      },
+      {
+        "question": "How do I know my order has been confirmed?",
+        "answer": "After your payment is verified you are taken to an order confirmation page, and we email you a receipt. You can also see your recent orders from your bag while you are signed in."
+      },
+      {
+        "question": "Do I need an account to place an order?",
+        "answer": "Checkout asks you to sign in with your Google account. It keeps your order history and saved delivery addresses together, and we never see your Google password."
+      },
+      {
+        "question": "Do you offer bulk prices for clubs and academies?",
+        "answer": "Yes. Use the contact form and choose “Bulk order for a club or academy”. Tell us your club, city and roughly how many tubes you use a month, and we will reply with a quote."
+      }
+    ]
+  },
+  "shipping": {
+    "title": "Shipping policy",
+    "blocks": [
+      "Shipping Policy",
+      "This policy explains how Arrow delivers your order. Please review it before you buy.",
+      "Delivery charges: Delivery is free on orders of ₹1,999 or more after discounts. A ₹49 delivery charge applies to smaller orders. The charge is shown at checkout before you pay.",
+      "Dispatch: Orders are packed and handed to our courier partners after payment is confirmed, usually within 1–2 working days.",
+      "Delivery times: Most orders arrive within 3–7 working days. Remote locations can take longer.",
+      "Packaging: If the parcel looks damaged or tampered with, please refuse the delivery and contact us straight away with your order reference.",
+      "Tracking: When your order is dispatched we share its tracking details by email.",
+      "Contact: For any question about delivery, write to us using the details on our Contact page."
+    ]
+  },
+  "returns": {
+    "title": "Refund policy",
+    "blocks": [
+      "We want you to be happy with every tube and every grip. If something is wrong with your order, we will put it right.",
+      "Damaged or incorrect items: Tell us within 7 days of delivery, with your order reference and a photo, and we will arrange a replacement or a refund.",
+      "Unopened items: You can return unused items in their original, sealed packaging within 7 days of delivery.",
+      "Opened items: For hygiene and quality reasons, shuttlecock tubes and grip packs with a broken seal cannot be returned unless they are faulty.",
+      "Refunds: Approved refunds go back to the original payment method through Razorpay. Banks usually take 5–7 working days to show the credit.",
+      "How to start a return: Contact us using the details on our Contact page with your order reference."
+    ]
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "blocks": [
+      "This policy explains what Arrow collects when you shop with us and how it is used.",
+      "What we collect: Your name, email address and Google account identifier when you sign in; your phone number and delivery addresses when you check out; and the items, totals and status of your orders.",
+      "How we use it: To process and deliver your order, send order and receipt emails, provide customer support and keep records required by law.",
+      "Payments: Payments are processed by Razorpay. We do not see or store your card, UPI or bank details.",
+      "Where it is stored: Order and account records are stored in Google Firebase. Uploaded product images are stored with ImageKit. Order emails are sent through our email providers.",
+      "Sharing: We share delivery details with our courier partners only to deliver your order. We do not sell your personal information.",
+      "Your choices: You can ask us to correct or delete your details by contacting us using the details on our Contact page."
+    ]
+  },
+  "terms": {
+    "title": "Terms & conditions",
+    "blocks": [
+      "These terms apply when you browse or buy from the Arrow online store.",
+      "Products and prices: We describe products and their pack sizes as accurately as we can. Prices are in Indian rupees and include applicable taxes unless stated otherwise. We may correct an obvious pricing error before an order is dispatched.",
+      "Orders: An order is accepted once payment is verified. If an item becomes unavailable we will contact you and refund it in full.",
+      "Payment: Payments are taken by Razorpay. Your order is confirmed only after Razorpay confirms the payment.",
+      "Coupons: Only one coupon applies per order. Coupons have dates and minimum spends, and cannot be exchanged for cash.",
+      "Delivery and returns: Delivery and returns follow our Shipping policy and Refund policy.",
+      "Contact: For any question about these terms, write to us using the details on our Contact page."
+    ]
+  }
+}

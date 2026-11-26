@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import { authConfigured, checkCredentials, createAdminSession, validAdminSession } from '/tmp/arrow-admin-tests/lib/admin-session.js';
+process.env.ADMIN_EMAIL = 'admin@example.test';
+process.env.ADMIN_PASSWORD = 'test-only-password';
+process.env.ADMIN_SESSION_SECRET = 'test-only-session-secret-with-32-characters';
+test('admin credentials must match and session signature cannot be forged', () => {
+  assert.equal(authConfigured(), true);
+  assert.equal(checkCredentials('ADMIN@example.test', 'test-only-password'), true);
+  assert.equal(checkCredentials('admin@example.test', 'incorrect'), false);
+  assert.equal(checkCredentials('visitor@example.test', 'test-only-password'), false);
+  const session = createAdminSession();
+  assert.equal(validAdminSession(session), true);
+  assert.equal(validAdminSession(session + 'x'), false);
+  assert.equal(validAdminSession('fake.token'), false);
+  assert.equal(validAdminSession(), false);
+});
+test('expired sessions, changed credentials, and missing secrets fail closed', () => {
+  const payload = Buffer.from(JSON.stringify({email:process.env.ADMIN_EMAIL, expires:Date.now()-1000})).toString('base64url');
+  const signature = createHmac('sha256', process.env.ADMIN_SESSION_SECRET).update(payload).digest('base64url');
+  assert.equal(validAdminSession(`${payload}.${signature}`), false);
+  const session = createAdminSession();
+  const email = process.env.ADMIN_EMAIL;
+  process.env.ADMIN_EMAIL = 'changed@example.test';
+  assert.equal(validAdminSession(session), false);
+  process.env.ADMIN_EMAIL = email;
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  delete process.env.ADMIN_SESSION_SECRET;
+  assert.equal(authConfigured(), false);
+  assert.equal(validAdminSession(session), false);
+  process.env.ADMIN_SESSION_SECRET = secret;
+});

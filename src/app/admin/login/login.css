@@ -1,0 +1,82 @@
+/* Login layout recovered from commit 4cef550; scoped to preserve the admin redesign. */
+.sky-original-login-page { position: relative; min-height: 100svh; isolation: isolate; background: #122726; color: #fff; padding: 32px clamp(24px,5vw,80px); }
+.sky-original-login-background { position: absolute; inset: 0; z-index: -2; }
+.sky-original-login-background img { object-fit: cover; object-position: center; }
+.sky-original-login-background::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 28 32 / 88%), rgb(10 28 32 / 45%) 55%, rgb(10 28 32 / 35%)); }
+.sky-original-login-brand { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.sky-original-login-brand [class~="brand-logo"] { filter: brightness(0) invert(1); width: 220px; }
+.sky-original-login-brand > a:last-child { font-size: 12px; border-bottom: 1px solid #ffffff70; padding-bottom: 5px; }
+.sky-original-login-layout { max-width: 1280px; margin: auto; min-height: calc(100svh - 120px); display: grid; grid-template-columns: 1fr 440px; gap: 64px; align-items: center; padding-block: 48px; }
+.sky-original-login-story h1 { font-size: clamp(48px,6.5vw,86px); line-height: 1.02; letter-spacing: -.055em; font-weight: 500; margin: 24px 0; }
+.sky-original-login-story > p:not([class~="eyebrow"]) { color: #d0dacf; line-height: 1.8; max-width: 340px; }
+.sky-original-login-story > span { display: block; margin-top: 52px; font-size: 10px; letter-spacing: .2em; color: #d1e4b5; }
+.sky-original-login-card { background: #fffefb; color: #263023; padding: 38px; border-radius: 16px; box-shadow: 0 24px 80px #0004; }
+.sky-original-login-tag { color: #718060; font-size: 10px; font-weight: 600; letter-spacing: .16em; }
+.sky-original-login-card h2 { font-size: 36px; letter-spacing: -.05em; margin: 20px 0 10px; font-weight: 500; }
+.sky-original-login-card > p { font-size: 13px; line-height: 1.8; color: #7b8272; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-login-form"] { margin-top: 28px; display: grid; gap: 20px; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-login-form"] label { display: grid; gap: 8px; font-size: 12px; font-weight: 500; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-login-form"] input { border-radius: 6px; padding: 14px; background: #fff; font-size: 14px; width: 100%; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-password-field"] { position: relative; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-password-field"] input { padding-right: 48px; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-password-field"] [class~="icon-button"] { position: absolute; right: 3px; top: 3px; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-sign-in"] { width: 100%; border-radius: 6px; font-size: 13px; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-login-security"] { display: flex; align-items: center; justify-content: center; gap: 6px; color: #7f8776; font-size: 10px; }
+@media (max-width: 850px) { .sky-original-login-layout { grid-template-columns: 1fr 400px; gap: 32px; } .sky-original-login-story h1 { font-size: 50px; } }
+@media (max-width: 700px) {
+  .sky-original-login-page { padding: 22px 20px; }
+  .sky-original-login-brand [class~="brand-logo"] { width: 170px; }
+  .sky-original-login-layout { grid-template-columns: 1fr; gap: 30px; min-height: auto; padding-top: 48px; }
+  .sky-original-login-story h1 { font-size: 40px; margin: 14px 0; }
+  .sky-original-login-story > span { display: none; }
+  .sky-original-login-card { padding: 28px 24px; max-width: 440px; width: 100%; justify-self: center; }
+}
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-login-form"] input { border: 1px solid #dce2d4; }
+
+/* Restore inherited storefront-era tokens and controls only within this login. */
+.sky-original-login-page {
+  --ink: #242823;
+  --muted: #777b73;
+  --paper: #f5f5ef;
+  --line: #e3e5dd;
+  --accent: #4a6245;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-login-form"] label { color: inherit; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-login-form"] input {
+  min-height: auto !important;
+  padding: 14px !important;
+  font-size: 14px !important;
+  color: inherit;
+}
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-login-form"] input::placeholder { color: color-mix(in oklab, currentColor 50%, transparent); }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-password-field"] input { padding-right: 48px !important; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="icon-button"] { border-radius: 0; color: inherit; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="icon-button"]:hover { background: var(--paper); }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-sign-in"] {
+  min-height: 48px;
+  margin-top: 0;
+  padding: 13px 18px;
+  gap: 17px;
+  justify-content: space-between;
+  letter-spacing: .02em;
+  font-size: 13px;
+  font-weight: 400;
+  background: var(--ink);
+  border: 1px solid transparent;
+}
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-sign-in"]:hover { background: var(--accent); border-color: transparent; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="admin-login-security"] { margin-top: 0; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page [class~="form-error"] {
+  font-size: 14px;
+  color: #a33227;
+  margin: 12px 0;
+  line-height: 1.7;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page :is(button, a, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.sky-original-login-page.sky-original-login-page.sky-original-login-page.sky-original-login-page input:focus { border-color: #dce2d4; box-shadow: none; }

@@ -1,22 +1,24 @@
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { motion } from 'motion/react'
-import { PRODUCTS, rupees } from '@/shared/catalogue.js'
 import { useCart } from '../lib/cart.jsx'
 import { useSection, useInView } from '../lib/hooks.js'
 import { ProductView } from '../three/Scene.jsx'
 import { productHover } from '../three/bridge.js'
 import AddToCart from '../ui/AddToCart.jsx'
 import { flags } from '../lib/scroll.js'
+import { modelFor, isShuttle, speedOf, hintOf, rupees } from '../lib/products.js'
 
-function Options({ id, group, value, onChange, hint }) {
+function Options({ id, label, variants, value, onChange }) {
+  const speeds = variants.every((v) => speedOf(v))
   return (
     <fieldset className="opts">
-      <legend>{group.label}</legend>
-      {group.values.map((v) => (
-        <label key={v} className={value === v ? 'is-on' : ''}>
-          <input type="radio" name={`${id}-${group.label}`} value={v} checked={value === v} onChange={() => onChange(v)} />
-          {v}
-          {hint && <span className="opts__hint">{hint[v]}</span>}
+      <legend>{speeds ? 'Speed' : label}</legend>
+      {variants.map((v) => (
+        <label key={v.id} className={value === v.id ? 'is-on' : ''}>
+          <input type="radio" name={`${id}-variant`} value={v.id} checked={value === v.id} onChange={() => onChange(v.id)} />
+          {speeds ? speedOf(v) : v.label}
+          {speeds && hintOf(v) && <span className="opts__hint">{hintOf(v)}</span>}
         </label>
       ))}
     </fieldset>
@@ -25,14 +27,17 @@ function Options({ id, group, value, onChange, hint }) {
 
 function Card({ p, index, seen }) {
   const cart = useCart()
-  const [option, setOption] = useState(p.options.default)
-  const [colour, setColour] = useState(p.colours?.default)
+  const [variantId, setVariantId] = useState(p.variants[0]?.id)
   // the speed guide can pick the speed for the feather lines
   useEffect(() => {
-    if (cart.speed && p.options.label === 'Speed') setOption(cart.speed)
-  }, [cart.speed])
-  const qty = cart.qtyOf(p.id, option, colour)
-  const hover = (v) => () => productHover.set(p.id, v)
+    const match = cart.speed && p.variants.find((v) => speedOf(v) === cart.speed)
+    if (match) setVariantId(match.id)
+  }, [cart.speed, p.variants])
+  const variant = p.variants.find((v) => v.id === variantId) ?? p.variants[0]
+  const model = modelFor(p)
+  const qty = cart.qtyOf(p.slug, variant.id)
+  const hover = (v) => () => productHover.set(p.slug, v)
+  const href = `/products/${p.slug}`
   return (
     <motion.article
       className="pcard"
@@ -43,28 +48,44 @@ function Card({ p, index, seen }) {
       initial={{ opacity: 0, y: 30 }}
       animate={seen ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: flags.reduced ? 0 : 0.8, delay: flags.reduced ? 0 : index * 0.12, ease: [0.22, 1, 0.36, 1] }}
-      aria-labelledby={`p-${p.id}`}
+      aria-labelledby={`p-${p.slug}`}
     >
       <div className="pcard__visual">
-        <ProductView id={p.id} variant={p.variant} option={option} colour={colour} className="pcard__view" />
-        <span className="pcard__tag mono">{p.pack}</span>
+        {model ? (
+          <ProductView id={p.slug} variant={model.variant} label={model.label} option={speedOf(variant) ?? 'Blue'} colour="Yellow" className="pcard__view" />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="pcard__photo" src={variant.image || p.image} alt="" loading="lazy" />
+        )}
+        {p.tag && <span className="pcard__tag mono">{p.tag}</span>}
       </div>
       <div className="pcard__body">
-        <p className="pcard__material mono">{p.material}</p>
-        <h3 id={`p-${p.id}`} className="pcard__name">
-          {p.name}
+        <p className="pcard__material mono">{variant && p.variants.length === 1 ? variant.label : p.information?.specifications?.find(([k]) => k === 'Feather' || k === 'Shuttle type')?.[1] ?? 'Arrow'}</p>
+        <h3 id={`p-${p.slug}`} className="pcard__name">
+          <Link href={href}>{p.name.replace(/^Aerovate\s+/, '')}</Link>
         </h3>
-        <p className="pcard__text">{p.body}</p>
-        <div className="pcard__opts">
-          <Options id={p.id} group={p.options} value={option} onChange={setOption} hint={p.options.hint} />
-          {p.colours && <Options id={p.id} group={p.colours} value={colour} onChange={setColour} />}
-        </div>
+        <p className="pcard__text">{p.description}</p>
+        {p.variants.length > 1 && (
+          <div className="pcard__opts">
+            <Options id={p.slug} label="Option" variants={p.variants} value={variant.id} onChange={setVariantId} />
+          </div>
+        )}
         <div className="pcard__buy">
           <p className="pcard__price">
-            <strong data-assumed>{rupees(p.price)}</strong>
-            <span>{p.pack.toLowerCase()}</span>
+            <strong>{rupees(p.price)}</strong>
+            <Link className="link" href={href}>
+              Details
+            </Link>
           </p>
-          <AddToCart quantity={qty} name={`${p.name}, ${p.options.label.toLowerCase()} ${option}`} label="Add" wide onQuantityChange={(q) => cart.setQty(p.id, option, colour, q)} onAdd={(el) => cart.fly(el)} />
+          <AddToCart
+            quantity={qty}
+            max={99}
+            name={`${p.name}${p.variants.length > 1 ? ', ' + variant.label : ''}`}
+            label="Add"
+            wide
+            onQuantityChange={(q) => cart.setQty(p.slug, variant.id, q)}
+            onAdd={(el) => cart.fly(el)}
+          />
         </div>
       </div>
     </motion.article>
@@ -75,6 +96,7 @@ export default function Shop() {
   const ref = useSection('shop')
   const [gridRef, seen] = useInView({ threshold: 0.15 })
   const cart = useCart()
+  const shuttles = cart.catalogue.filter((p) => p.status === 'active' && isShuttle(p) && p.variants.length)
   return (
     <section id="shop" className="shop" ref={ref} aria-labelledby="shop-title">
       <div className="wrap">
@@ -82,14 +104,24 @@ export default function Shop() {
           <h2 id="shop-title" className="h2">
             Shuttles by the tube
           </h2>
-          <p className="lede">Pick a line and a speed. Feather tubes hold 12 shuttles, nylon tubes hold 6.</p>
-          <button type="button" className="btn btn--ghost btn--sm shop__cart" onClick={cart.open}>
-            See cart{cart.count ? ` (${cart.count})` : ''}
-          </button>
+          <p className="lede">Pick a range and a speed. Grips, overgrips and the full range are in the shop.</p>
+          <div className="shop__links">
+            <button type="button" className="btn btn--ghost btn--sm shop__cart" onClick={cart.open}>
+              See cart{cart.count ? ` (${cart.count})` : ''}
+            </button>
+            <Link className="btn btn--ghost btn--sm" href="/products">
+              Shop everything
+            </Link>
+          </div>
         </div>
+        {cart.error && (
+          <p className="field__error shop__error" role="alert">
+            {cart.error}
+          </p>
+        )}
         <div className="shop__grid" ref={gridRef}>
-          {PRODUCTS.map((p, i) => (
-            <Card key={p.id} p={p} index={i} seen={seen} />
+          {shuttles.map((p, i) => (
+            <Card key={p.slug} p={p} index={i} seen={seen} />
           ))}
         </div>
       </div>

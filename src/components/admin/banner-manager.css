@@ -1,0 +1,21 @@
+.admin-ui .banner-manager-filters,.admin-ui .banner-manager-actions,.admin-ui .banner-device-toggle { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+.admin-ui .banner-manager-list { display:grid; gap:28px; }
+.admin-ui .banner-manager-card { min-width:0; overflow:hidden; }
+.admin-ui .banner-manager-card-heading { display:flex; gap:20px; align-items:flex-start; justify-content:space-between; margin-bottom:20px; }
+.admin-ui .banner-manager-card-heading h2 { font-size:22px; color:var(--admin-ink); }
+.admin-ui .banner-manager-card-heading p:not(.admin-kicker) { font-size:14px; color:var(--admin-muted); margin-top:6px; }
+.admin-ui .banner-state { border:1px solid var(--admin-border); color:var(--admin-muted); padding:6px 10px; border-radius:5px; white-space:nowrap; font-size:13px; }
+.admin-ui .banner-state.active { color:var(--admin-lime); border-color:var(--admin-lime); background:var(--admin-lime-soft); }
+.admin-ui .banner-manager-actions { margin:20px 0 0; }
+.admin-ui .managed-banner-preview { width:100%; min-width:0; overflow:hidden; background:#0D0D0D; border-radius:6px; }
+.admin-ui .managed-banner-preview-size { position:relative; margin:auto; overflow:hidden; }
+.admin-ui .managed-banner-preview iframe { display:block; position:absolute; inset:0 auto auto 0; border:0; transform-origin:top left; pointer-events:none; }
+.admin-ui .banner-edit-layout { display:grid; grid-template-columns:minmax(320px,.9fr) minmax(0,1.1fr); align-items:start; gap:24px; }
+.admin-ui .banner-edit-layout > form { min-width:0; }
+.admin-ui .banner-edit-preview { min-width:0; position:sticky; top:88px; }
+.admin-ui .banner-content-fields { display:grid; gap:16px; border:1px solid var(--admin-border); padding:16px; border-radius:6px; }
+.admin-ui .banner-content-fields legend { padding:0 6px; font-size:14px; color:var(--admin-lime); }
+.admin-ui .banner-delete-copy { display:grid; gap:16px; line-height:1.7; }
+.admin-ui .banner-delete-copy > svg { color:var(--admin-lime); }
+@media(max-width:1100px) { .admin-ui .banner-edit-layout { grid-template-columns:minmax(0,1fr); } .admin-ui .banner-edit-preview { position:static; grid-row:1; } }
+@media(max-width:600px) { .admin-ui .banner-manager-card-heading { flex-direction:column; } .admin-ui .banner-manager-actions .button { flex:1 1 auto; } }

@@ -1,13 +1,7 @@
-/* Store pages in the Arrow "Night Court" look.
-   Order in the store layout: globals.css and storefront-theme.css (page layout),
-   then src/frontend/styles/globals.css (Night Court base, nav, footer, home),
-   then this file. storefront-theme.css was already a dark theme; here its
-   colour tokens are pointed at the Night Court palette. */
-/* storefront-theme.css sets its own --ink/--paper on <body> (light text and
-   dark surfaces, the reverse of Night Court). The nav, footer and drawer live
-   outside the page scope and keep the Night Court meanings. */
-body.sf,
-body.sf:has(.storefront-theme) {
+/* Store-wide additions to the Night Court base (src/frontend/styles/globals.css):
+   body tokens over the legacy globals.css, the nav's extra icons, the cart drawer and connection notices. The store
+   pages themselves are styled in court.css. */
+body.sf {
   --ink: #070908;
   --paper: #eef0e8;
   --muted: #a3ada5;
@@ -15,29 +9,6 @@ body.sf:has(.storefront-theme) {
   --font-sans: var(--display);
   background: var(--ink);
   color: var(--paper);
-}
-
-/* Store pages: the storefront's dark tokens, recoloured. */
-body.sf .storefront-theme {
-  --brand-lime: #d9ff3f;
-  --lime-hover: #e8ff8a;
-  --lime-soft: rgb(217 255 63 / 12%);
-  --brand-white: #eef0e8;
-  --brand-black: #070908;
-  --brand-charcoal: #121a15;
-  --surface-raised: #0e1511;
-  --surface-input: #0c110e;
-  --border-subtle: rgba(232, 238, 228, 0.16);
-  --text-secondary: #b7c0b6;
-  --text-muted: #a3ada5;
-  --image-neutral: #eef0e8;
-  --font-sans: var(--display);
-  background: transparent;
-  accent-color: var(--volt);
-}
-body.sf .storefront-theme :is(.button-dark, .button-light, .product-buy, .campaign-cta, .button-outline) {
-  border-radius: 999px;
-  font-weight: 650;
 }
 
 /* Until the 3D home mounts, hold the screen dark. */
@@ -60,109 +31,12 @@ body.sf .storefront-theme :is(.button-dark, .button-light, .product-buy, .campai
   transform: translateY(-2px);
 }
 
-/* ---------- home shop: real catalogue ---------- */
-.shop__links {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: end;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.shop__error {
-  margin: -20px 0 24px;
-}
-.shop__grid {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-}
-.pcard__name a:hover {
-  color: var(--volt);
-}
-.pcard__text {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.pcard__price {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.pcard__price .link {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  align-self: flex-start;
-}
-.pcard__photo {
-  position: absolute;
-  inset: 12%;
-  width: 76%;
-  height: 76%;
-  object-fit: contain;
-}
-@media (max-width: 760px) {
-  .shop__links {
-    grid-column: 1;
-    grid-row: auto;
-    margin-top: 14px;
-  }
-}
-
 /* ---------- cart drawer ---------- */
 .cart__name a:hover {
   color: var(--volt);
 }
 .cart__foot .btn + .btn {
   margin-top: 10px;
-}
-
-/* ---------- store pages under the fixed glass nav ---------- */
-body.sf main#main-content:not(.home) {
-  position: relative;
-  z-index: 2;
-  min-height: 70svh;
-  padding-top: 112px;
-  padding-bottom: 96px;
-  font-size: 15px;
-  line-height: 1.6;
-}
-body.sf main#main-content:not(.home) :is(h1, h2, h3) {
-  font-family: var(--display);
-  font-stretch: 108%;
-  letter-spacing: -0.015em;
-}
-body.sf main#main-content:not(.home) h1 {
-  font-weight: 760;
-  font-stretch: 112%;
-  letter-spacing: -0.025em;
-}
-/* the storefront's small caps labels read as the Night Court mono */
-body.sf main#main-content:not(.home) :is(.eyebrow, .section-label, .product-category, .page-intro > p:first-child) {
-  font-family: var(--mono);
-  letter-spacing: 0.12em;
-  color: var(--volt);
-}
-/* inline icons keep flowing with their text */
-body.sf main#main-content:not(.home) :is(a, button, span, p) > svg {
-  display: inline-block;
-}
-
-/* ---------- 404 ---------- */
-.not-found {
-  min-height: 100svh;
-  display: grid;
-  align-content: center;
-  gap: 18px;
-}
-.not-found__actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 12px;
 }
 
 /* Connection notices (e.g. the store cannot reach Firebase) float above the

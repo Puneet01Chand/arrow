@@ -24,7 +24,7 @@ export const gmailReceiptSender:NotificationSender={
     if(message.from!==senderName()||!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(message.to))throw new NotificationFailure('gmail_configuration',true);
     const transport=nodemailer.createTransport({host:'smtp.gmail.com',port:465,secure:true,auth,connectionTimeout:10_000,greetingTimeout:10_000,socketTimeout:20_000,logger:false,debug:false,disableFileAccess:true,disableUrlAccess:true});
     try {
-      const result=await transport.sendMail({from:message.from,to:message.to,replyTo:brand.supportEmail.endsWith('.example')?auth.user:brand.supportEmail,subject:message.subject,text:message.text,html:message.html,messageId:`<arrow-${createHash('sha256').update(key).digest('hex')}@gmail.com>`,attachments:message.attachments?.map(file=>({filename:file.filename,content:Buffer.from(file.content,'base64'),contentType:file.contentType,contentDisposition:'attachment'}))});
+      const result=await transport.sendMail({from:message.from,to:message.to,replyTo:brand.supportEmail.endsWith('.example')?auth.user:brand.supportEmail,subject:message.subject,text:message.text,html:message.html,messageId:`<aerovate-${createHash('sha256').update(key).digest('hex')}@gmail.com>`,attachments:message.attachments?.map(file=>({filename:file.filename,content:Buffer.from(file.content,'base64'),contentType:file.contentType,contentDisposition:'attachment'}))});
       if(!result.accepted.some(value=>String(value).toLowerCase()===message.to.toLowerCase()))throw new NotificationFailure('gmail_recipient',true);
       return result.messageId;
     }catch(error) {

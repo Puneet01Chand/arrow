@@ -27,7 +27,7 @@ The progress bar measures transfer to the Next.js server; once transfer finishes
 
 ## Storage boundary
 
-ImageKit stores image files under `/arrow/products` , `/arrow/banners`, and `/arrow/categories`. The endpoint returns only the delivery URL. Product saves now persist that URL in Firebase Realtime Database through the protected admin API. Banner data now also uses Firebase Realtime Database. Neither stores uploaded file bytes. Image storage remains separate from product persistence; Firestore is not used.
+ImageKit stores image files under `/aerovate/products` , `/aerovate/banners`, and `/aerovate/categories`. The endpoint returns only the delivery URL. Product saves now persist that URL in Firebase Realtime Database through the protected admin API. Banner data now also uses Firebase Realtime Database. Neither stores uploaded file bytes. Image storage remains separate from product persistence; Firestore is not used.
 
 Existing pasted HTTPS URLs, library images, and older embedded images continue to work. Only this account's ImageKit path is added to Next.js `remotePatterns`; custom HTTPS images retain the existing unoptimized rendering behaviour. The shared `AssetImage` component displays the new URLs in admin previews, product cards/details, cart, search, and the editable promotional banner. Hero previews and the homepage use the same carousel component; its images use centered cover sizing. Product and editorial image sizing is unchanged.
 

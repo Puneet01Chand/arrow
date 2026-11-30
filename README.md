@@ -1,6 +1,6 @@
-# Arrow — badminton shuttlecocks and grips
+# Aerovate — badminton shuttlecocks and grips
 
-The Arrow online store. The look is Arrow's own "Night Court" 3D site: the home
+The Aerovate online store. The look is Aerovate's own "Night Court" 3D site: the home
 page is the scroll-driven React Three Fiber experience (hero, anatomy, flight,
 speed guide, shop, craft, clubs), and every other store page uses the same glass
 nav, footer, cart drawer, fonts and palette. Underneath, the store follows the
@@ -34,21 +34,27 @@ npm run build
 
 ## First-time setup
 
-1. Create a Firebase project for Arrow. Turn on Realtime Database and Google
-   sign-in, and deploy the locked-down rules in `firebase/database.rules.json`.
-   Store data lives under `/arrowCatalogue`.
-2. Fill in `.env.local` (and the same variables in Vercel).
-3. Sign in at `/admin/login` → **Products** → **Load starter catalogue**. This
-   copies the products in `src/data/products.ts` into Firebase. Categories and
-   homepage banners use the starter set until you edit them in admin.
+1. Firebase project `aerovate-store` is set up: Realtime Database in
+   asia-southeast1 (Singapore), the locked-down rules from
+   `firebase/database.rules.json` (deploy changes with
+   `firebase deploy --only database`), and a web app for Google sign-in.
+   Store data lives under `/aerovateCatalogue`. Still to do by hand: turn on
+   **Google** under Authentication → Sign-in method in the Firebase console.
+2. Fill in `.env.local` (copy `.env.example`; the Firebase values are already
+   in the local file).
+3. `npm run db:seed` copies the starter products and categories in
+   `src/data/products.ts` and `src/data/categories.ts` into Firebase. It only
+   adds what is missing and never overwrites saved products. Add `-- --dry` to
+   preview. Admin → Products → **Load starter catalogue** does the same for
+   products.
 4. **Confirm every price** in Admin → Products. The starter prices are placeholders.
 
 ## Before launch
 
 - `src/data/brand.ts` holds the store name, support email, phone numbers,
-  address, WhatsApp number, social links and delivery charges. The email is a
-  placeholder (`hello@arrow.example`). Empty phone, address, WhatsApp and social
-  values hide their UI.
+  address, WhatsApp number, social links and delivery charges. Website, support
+  email and the New Delhi address come from the Aerovate brochure. Phone,
+  WhatsApp and social values are still empty, which hides their UI.
 - `src/data/published-policies.json` holds starter FAQ, shipping, refund, privacy
   and terms text. Have it reviewed, then edit it in Admin → Customer Care.
 - Razorpay is limited to **test-mode keys** (`rzp_test_…`), as in the reference
@@ -66,7 +72,7 @@ npm run build
 | Starter catalogue, categories, homepage banners | `src/data/products.ts`, `categories.ts`, `hero-slides.ts`, `default-banner.ts`, `src/lib/home-banners.ts` |
 | Product photos (originals) | `assets-source/products/` |
 | Web catalogue images and banner artwork | `public/catalogue/`, `public/banners/` |
-| Logo | `public/brand/arrow-logo.svg`, `arrow-badge.svg`, `arrow-badge.png` (receipts, Razorpay) |
+| Logo | `public/brand/aerovate-logo.svg`, `aerovate-badge.svg`, `aerovate-badge.png` (receipts, Razorpay) |
 | Allowed image sources | `src/lib/image-hosts.ts` |
 | 3D home page (sections, three.js shuttle, shaders, fonts, Night Court CSS) | `src/frontend` |
 | Store nav, footer, cart drawer (shared by all store pages) | `src/frontend/ui/Nav.jsx`, `src/frontend/sections/Footer.jsx`, `src/frontend/ui/CartDrawer.jsx` |

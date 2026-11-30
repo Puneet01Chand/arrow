@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
-import { authConfigured, checkCredentials, createAdminSession, validAdminSession } from '/tmp/arrow-admin-tests/lib/admin-session.js';
+import { authConfigured, checkCredentials, createAdminSession, validAdminSession } from '/tmp/aerovate-admin-tests/lib/admin-session.js';
 process.env.ADMIN_EMAIL = 'admin@example.test';
 process.env.ADMIN_PASSWORD = 'test-only-password';
 process.env.ADMIN_SESSION_SECRET = 'test-only-session-secret-with-32-characters';

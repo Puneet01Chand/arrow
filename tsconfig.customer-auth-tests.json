@@ -2,9 +2,9 @@
   "extends":"./tsconfig.json",
   "compilerOptions": {
     "target":"ES2020", "module":"commonjs", "moduleResolution":"node",
-    "noEmit":false,"incremental":false,"rootDir":"src","outDir":"/tmp/arrow-auth-tests",
+    "noEmit":false,"incremental":false,"rootDir":"src","outDir":"/tmp/aerovate-auth-tests",
     "isolatedModules":false
   },
-  "include":["src/app/api/auth/customer/route.ts","src/app/api/cart/route.ts","src/lib/customer-session-response.ts","src/app/api/checkout/location/route.ts"],
+  "include":["src/app/api/auth/customer/route.ts","src/app/api/cart/route.ts","src/lib/customer-session-response.ts","src/app/api/checkout/location/route.ts","src/app/api/customer/orders/route.ts","src/app/api/customer/orders/receipt/route.ts"],
   "exclude":["node_modules"]
 }

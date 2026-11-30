@@ -7,7 +7,7 @@ export async function googleCustomerAuth() {
   const projectId=process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
   const appId=process.env.NEXT_PUBLIC_FIREBASE_APP_ID;
   if (!apiKey || !authDomain || !projectId || !appId) throw new Error('Google sign-in is not configured. Please contact the store.');
-  const app=getApps().find(app=>app.name==='arrow-customer')??initializeApp({apiKey,authDomain,projectId,appId},'arrow-customer');
+  const app=getApps().find(app=>app.name==='aerovate-customer')??initializeApp({apiKey,authDomain,projectId,appId},'aerovate-customer');
   const auth=getAuth(app);
   // The server owns the session; do not retain refresh tokens in browser storage.
   await setPersistence(auth,inMemoryPersistence);

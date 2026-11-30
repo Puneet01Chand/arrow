@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
 const require=createRequire(import.meta.url),ts=require('typescript');
-const {NotificationFailure}=require('/tmp/arrow-payment-tests/lib/order-notifications.js');
+const {NotificationFailure}=require('/tmp/aerovate-payment-tests/lib/order-notifications.js');
 function sender(reply,env={RESEND_API_KEY:'test-server-key',ORDER_EMAIL_FROM:'Sky Warriors Orders <onboarding@resend.dev>',ORDER_NOTIFICATION_EMAIL:'skywarriorssports@gmail.com'}){
  const calls=[];
  const sandbox={exports:{},AbortSignal,URL,process:{env},require:key=>key==='server-only'?{}:key==='resend'?{Resend:class{constructor(key){this.emails={send:async(message,options)=>{calls.push({key,message,options});return reply;}};}}}:{NotificationFailure}};

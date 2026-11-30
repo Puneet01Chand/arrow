@@ -3,8 +3,9 @@
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import { useLocalStore } from '@/components/local/local-store'
 import { products as starterProducts } from '@/data/products'
+import { productDisplayImage } from '@/lib/product-editor'
 
-// The Arrow cart UI (nav count, 3D shop cards, the glass cart drawer, the
+// The Aerovate cart UI (nav count, 3D shop cards, the glass cart drawer, the
 // shuttle that flies to the nav) keeps its original API, but the lines are the
 // store's real cart: the one /cart and /checkout use, synced to Firebase and
 // paid through Razorpay. Lines are keyed by product slug and variant id.
@@ -37,7 +38,8 @@ export function CartProvider({ children }) {
             name: product.name,
             variantLabel: product.variants.length > 1 ? variant?.label ?? '' : '',
             price: product.price,
-            image: variant?.image || product.image,
+            image: productDisplayImage(variant?.image || product.image, product.category),
+            category: product.category,
             qty: item.quantity,
           },
         ]
@@ -117,3 +119,37 @@ export function FlyLayer() {
 
 export const SHUTTLE_SVG =
   '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 3h10l-2.6 11.5h-4.8z" fill="#EEF0E8"/><path d="M8.6 7.2h6.8M8 10.6h8" stroke="#2C8A5E" stroke-width="1.1"/><circle cx="12" cy="18" r="3.6" fill="#D9FF3F"/></svg>'
+
+// For the admin's product preview: the same cart API, but quantities live in
+// this component only, so trying the stepper never touches the real cart.
+export function InertCartProvider({ children }) {
+  const [qty, setQtys] = useState({})
+  const dialog = useRef(null)
+  const cartButton = useRef(null)
+  const flyLayer = useRef(null)
+  const value = useMemo(
+    () => ({
+      lines: [],
+      speed: null,
+      count: 0,
+      total: 0,
+      ready: true,
+      error: '',
+      catalogue: [],
+      setQty: (slug, variantId, q) => {
+        setQtys((current) => ({ ...current, [`${slug}|${variantId}`]: Math.max(0, q) }))
+        return { error: '' }
+      },
+      qtyOf: (slug, variantId) => qty[`${slug}|${variantId}`] ?? 0,
+      open: () => {},
+      close: () => {},
+      fly: () => {},
+      cartButton,
+      dialog,
+      flyLayer,
+      dispatch: () => {},
+    }),
+    [qty]
+  )
+  return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>
+}

@@ -2,22 +2,26 @@
 // the store's name, contact details or social links; pages, emails, receipts
 // and the Razorpay checkout all read from it.
 //
-// PLACEHOLDERS: the email address, phone numbers, postal address, WhatsApp
-// number and social links below must be replaced with the business's own
-// before launch. Empty lists and empty strings hide the matching UI.
+// Website, email, tagline and address come from the Aerovate brochure
+// (assets-source/products). "Aerovate" is a trademark of Skywarriors Sports
+// Private Limited. Phone numbers, WhatsApp and social links are still to be
+// added; empty lists and empty strings hide the matching UI.
 export const brand = {
-  name: "Arrow",
+  name: "Aerovate",
   /** Shown on receipts, the Razorpay sheet and the footer copyright line. */
-  legalName: "Arrow",
-  tagline: "Built to fly true.",
+  legalName: "Aerovate",
+  /** The company that owns the Aerovate trademark. */
+  company: "Skywarriors Sports Private Limited",
+  tagline: "Speed meets innovation.",
   description:
-    "Feather and nylon badminton shuttlecocks, overgrips and replacement grips. Shop AR No. 3, No. 7, No. 9 and No. 3000 shuttles by the tube.",
+    "Feather and nylon badminton shuttlecocks, overgrips and base grips from Aerovate, an India-born badminton brand. Shop AR No. 3, No. 7, No. 9 and No. 3000 shuttles by the tube.",
   /** The manufacturer printed on the products. */
   manufacturer: "Aerovate",
-  website: "arrow.example",
-  supportEmail: "hello@arrow.example",
+  website: "aerovate.in",
+  supportEmail: "support@aerovate.in",
   phones: [] as { label: string; tel: string }[],
-  address: [] as string[],
+  /** India branch office. */
+  address: ["146/1, Mohammadpur, R.K. Puram", "New Delhi, India"] as string[],
   /** International format without "+" or spaces, e.g. "919800000000". */
   whatsapp: "",
   whatsappMessage:
@@ -29,4 +33,4 @@ export const brand = {
   deliveryCharge: 49,
 } as const;
 
-export const brandLogo = { src: "/brand/arrow-logo.svg", badge: "/brand/arrow-badge.svg", width: 530, height: 110 } as const;
+export const brandLogo = { src: "/brand/aerovate-logo.svg", badge: "/brand/aerovate-badge.svg", width: 530, height: 110 } as const;

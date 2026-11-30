@@ -1,5 +1,6 @@
 // Root layout for the admin (it has its own <html>; see src/app/(store)/layout.tsx).
 import "../globals.css";
+import "./fonts.css";
 import "./admin.css";
 import type { Metadata } from "next";
 import { PageMotion } from "@/components/shared/page-motion";

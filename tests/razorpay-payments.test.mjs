@@ -3,20 +3,20 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createHmac} from 'node:crypto';
 const require=createRequire(import.meta.url);
-const {readCommerce,cartChange,adminChange}=require('/tmp/arrow-payment-tests/lib/cloud-commerce.js');
-const {preparePayment,attachGatewayOrder,applyGatewayPayment,ownedPayment}=require('/tmp/arrow-payment-tests/lib/razorpay-commerce.js');
-const {paymentService}=require('/tmp/arrow-payment-tests/lib/razorpay-service.js');
-const {validRazorpaySignature}=require('/tmp/arrow-payment-tests/lib/razorpay-signatures.js');
-const {validOrder}=require('/tmp/arrow-payment-tests/lib/local-validation.js');
-const {paidRevenue}=require('/tmp/arrow-payment-tests/lib/order-payment.js');
-const {products}=require('/tmp/arrow-payment-tests/data/products.js');
+const {readCommerce,cartChange,adminChange}=require('/tmp/aerovate-payment-tests/lib/cloud-commerce.js');
+const {preparePayment,attachGatewayOrder,applyGatewayPayment,ownedPayment}=require('/tmp/aerovate-payment-tests/lib/razorpay-commerce.js');
+const {paymentService}=require('/tmp/aerovate-payment-tests/lib/razorpay-service.js');
+const {validRazorpaySignature}=require('/tmp/aerovate-payment-tests/lib/razorpay-signatures.js');
+const {validOrder}=require('/tmp/aerovate-payment-tests/lib/local-validation.js');
+const {paidRevenue}=require('/tmp/aerovate-payment-tests/lib/order-payment.js');
+const {products}=require('/tmp/aerovate-payment-tests/data/products.js');
 const shopper='a'.repeat(32),other='b'.repeat(32),now=Date.now();
 const customer={uid:'google-test-customer',name:'Test Customer',email:'test@example.com'};
 const address={firstName:'Test',lastName:'Customer',phone:'+919876543210',country:'India',address:'Test address 1',city:'New Delhi',region:'Delhi',postalCode:'110001'};
 const source=products[0];
 function workspace(stock=10){const product={...structuredClone(source),status:'active',price:100,compareAtPrice:200,variants:[{...source.variants[0],stock}]};const data=readCommerce({version:1,products:[product]});return cartChange(data,shopper,{action:'set',slug:product.slug,variantId:product.variants[0].id,quantity:2,requestId:'test-cart-0001'},now).data;}
 function prepare(data=workspace(),requestId='test-checkout-0001'){return preparePayment(data,shopper,customer,{requestId,checkoutDetails:address},now);}
-function remote(order,status='created'){return {id:'order_Test123',amount:order.payment.amount,currency:'INR',receipt:order.id,status,amount_paid:status==='paid'?order.payment.amount:0,notes:{application:'arrow-store',internalOrderId:order.id,mode:'test'}};}
+function remote(order,status='created'){return {id:'order_Test123',amount:order.payment.amount,currency:'INR',receipt:order.id,status,amount_paid:status==='paid'?order.payment.amount:0,notes:{application:'aerovate-store',internalOrderId:order.id,mode:'test'}};}
 function payment(order,status='captured',id='pay_Test123'){return {id,order_id:'order_Test123',amount:order.payment.amount,currency:'INR',status,captured:status==='captured'};}
 function serviceFixture(data=workspace(),onOrder){
  let state=structuredClone(data),calls=0,orders=[];let status='created',payStatus;
@@ -137,9 +137,9 @@ test('a capture webhook retries when the gateway has not exposed its final captu
  f.setPayment('captured');await f.service.webhook({event:'order.paid',payload:{order:{entity:{id:'order_Test123'}}}},'evt-too-early');assert.equal(f.state.orders[0].payment.status,'captured');assert.equal(f.state.products[0].variants[0].stock,undefined);
 });
 
-const {readPaymentReference}=require('/tmp/arrow-payment-tests/lib/payment-recovery.js');
+const {readPaymentReference}=require('/tmp/aerovate-payment-tests/lib/payment-recovery.js');
 test('receipts cannot reappear for a new bag; current capture preserves items added during payment',()=>{
- const {visiblePaymentOrder}=require('/tmp/arrow-payment-tests/lib/payment-recovery.js');
+ const {visiblePaymentOrder}=require('/tmp/aerovate-payment-tests/lib/payment-recovery.js');
  const first=prepare();
  const paid=applyGatewayPayment(first.data,first.order.id,remote(first.order,'paid'),payment(first.order),'evt-receipt',now).order;
  const cart=[{slug:source.slug,variantId:source.variants[0].id,quantity:1}];
@@ -173,7 +173,7 @@ test('a second purchase of the exact same items creates a fresh unpaid order',()
  assert.notEqual(next.order.id,first.order.id);assert.equal(next.order.payment.status,'pending');assert.equal(next.create,true);assert.equal(next.data.carts[shopper].items[0].quantity,2);
 });
 test('checkout rotates completed request IDs even when products and address match, and safely reuses pending retries',()=>{
- const {checkoutRequest}=require('/tmp/arrow-payment-tests/lib/payment-recovery.js');
+ const {checkoutRequest}=require('/tmp/aerovate-payment-tests/lib/payment-recovery.js');
  const prior={key:'same-cart-and-address',id:'old-payment-id'};
  assert.equal(checkoutRequest(prior,prior.key,true,()=> 'new-payment-id').id,'new-payment-id');
  assert.equal(checkoutRequest(prior,prior.key,false,()=> 'new-payment-id').id,'old-payment-id');
@@ -191,13 +191,13 @@ test('a fresh request replaces an outdated price quote instead of repeatedly reu
  const retry=preparePayment(fresh.data,shopper,customer,{requestId:'another-retry-key',checkoutDetails:address},now+2000);
  assert.equal(retry.create,false);assert.equal(retry.order.id,fresh.order.id);
 });
-const {changeAddresses,readAddressBooks}=require('/tmp/arrow-payment-tests/lib/customer-addresses.js');
+const {changeAddresses,readAddressBooks}=require('/tmp/aerovate-payment-tests/lib/customer-addresses.js');
 test('addresses can be saved, edited, deleted, deduplicated and preserved across database reads',()=>{
  const key='a'.repeat(64);let books=changeAddresses({},key,{action:'save',details:address},'address-0001');
  books=changeAddresses(books,key,{action:'save',details:address},'address-0002');assert.equal(books[key].entries.length,1);
  books=changeAddresses(books,key,{action:'save',id:'address-0001',details:{...address,address:'New street 2'}},'unused-id');assert.equal(books[key].entries[0].details.address,'New street 2');
  const data=readCommerce({...workspace(),customerAddresses:books});assert.deepEqual(data.customerAddresses,books);
- assert.equal('customerAddresses' in require('/tmp/arrow-payment-tests/lib/cloud-commerce.js').shopperState(data,shopper),false);
+ assert.equal('customerAddresses' in require('/tmp/aerovate-payment-tests/lib/cloud-commerce.js').shopperState(data,shopper),false);
  books=changeAddresses(books,key,{action:'delete',id:'address-0001'},'unused-id');assert.deepEqual(books[key].entries,[]);
  // Firebase removes empty arrays; the initialization marker prevents deleted legacy addresses reappearing.
  assert.deepEqual(readAddressBooks({[key]:{initialized:true}}),books);

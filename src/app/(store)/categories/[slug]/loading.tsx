@@ -1,4 +1,8 @@
-import { ContentSkeleton } from "@/components/storefront/content-skeleton";
+import { ShopPageSkeleton } from "@/components/court/skeletons";
 export default function Loading() {
-  return <main id="main-content" className="container"><ContentSkeleton /></main>;
+  return (
+    <main id="main-content">
+      <ShopPageSkeleton />
+    </main>
+  );
 }

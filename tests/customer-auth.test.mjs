@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import Module, {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const original=Module._load;
-const root='/tmp/arrow-auth-tests';
+const root='/tmp/aerovate-auth-tests';
 const claims={uid:'google-user',name:'Court Player',email:'player@example.test',email_verified:true,firebase:{sign_in_provider:'google.com'},auth_time:Math.floor(Date.now()/1000)};
 let identity=claims, mutationCalls=0, cartMutationCalls=0, sdkFailure=false, sdkShape='named', appFailure=null, authFailure=null;
 const sdk={
@@ -35,7 +35,7 @@ const {POST:cartPost}=require(`${root}/app/api/cart/route.js`);
 const {customerIdentity}=require(`${root}/lib/customer-identity.js`);
 const request=(body={},cookie,origin='https://store.example.test')=>({
   nextUrl:new URL('https://store.example.test/api/auth/customer'),
-  cookies:{get:name=>name==='arrow_customer'&&cookie?{value:cookie}:undefined},
+  cookies:{get:name=>name==='aerovate_customer'&&cookie?{value:cookie}:undefined},
   headers:new Headers({'origin':origin,'content-type':'application/json'}),
   body:new Blob([JSON.stringify(body)]).stream(),
 });
@@ -59,7 +59,7 @@ test('login sets only separate secure HTTP-only eight-hour customer cookie',asyn
  const response=await POST(request({idToken:'valid-google-token',customer:{email:'fake'}}));
  assert.equal(response.status,200);
  assert.equal(response.savedCookies.size,1);
- const cookie=response.savedCookies.get('arrow_customer');
+ const cookie=response.savedCookies.get('aerovate_customer');
  assert.equal(cookie.httpOnly,true);assert.equal(cookie.secure,true);assert.equal(cookie.sameSite,'lax');assert.equal(cookie.maxAge,28800);
  assert.equal((await response.json()).customer.email,claims.email);
  assert.equal(response.headers.get('Cache-Control'),'private, no-store');
@@ -71,7 +71,7 @@ test('session rejects missing, forged and admin cookies; logout clears only cust
  }
  assert.equal((await GET(request({},'firebase-signed-customer-cookie'))).status,200);
  const response=await DELETE(request({},'firebase-signed-customer-cookie'));
- assert.equal(response.savedCookies.size,1);assert.equal(response.savedCookies.get('arrow_customer').maxAge,0);
+ assert.equal(response.savedCookies.size,1);assert.equal(response.savedCookies.get('aerovate_customer').maxAge,0);
  assert.equal((await DELETE(request({},undefined,'https://attacker.example'))).status,403);
 });
 test('legacy unpaid checkout cannot bypass Razorpay; anonymous cart operations still work',async()=>{
@@ -139,7 +139,7 @@ test('Google session exchange accepts a default-only Firebase Admin module expor
   const response=await POST(request({idToken:'valid-google-token'}));
   assert.equal(response.status,200);
   assert.equal((await response.json()).customer.uid,claims.uid);
-  assert.equal(response.savedCookies.get('arrow_customer').httpOnly,true);
+  assert.equal(response.savedCookies.get('aerovate_customer').httpOnly,true);
  }finally{sdkShape='named';}
 });
 

@@ -45,7 +45,7 @@ export function preparePayment(data:CommerceData,shopper:string,customer:OrderCu
 export function attachGatewayOrder(data:CommerceData,id:string,remote:GatewayOrder) {
   const order=data.orders.find(o=>o.id===id);
   if(!order?.payment)throw new CatalogueError('The payment order is unavailable.',503);
-  if(!/^order_[a-zA-Z0-9]{1,80}$/.test(remote.id)||remote.receipt!==id||remote.amount!==order.payment.amount||remote.currency!=='INR'||remote.notes?.application!=='arrow-store'||remote.notes?.internalOrderId!==id)throw new CatalogueError('Payment order details do not match.',502);
+  if(!/^order_[a-zA-Z0-9]{1,80}$/.test(remote.id)||remote.receipt!==id||remote.amount!==order.payment.amount||remote.currency!=='INR'||remote.notes?.application!=='aerovate-store'||remote.notes?.internalOrderId!==id)throw new CatalogueError('Payment order details do not match.',502);
   if(order.payment.razorpayOrderId&&order.payment.razorpayOrderId!==remote.id)throw new CatalogueError('A different payment order is already attached.',409);
   const updated:DemoOrder={...order,payment:{...order.payment,creation:'ready',razorpayOrderId:remote.id}};
   return {data:replace(data,updated),order:updated};

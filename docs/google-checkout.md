@@ -4,7 +4,7 @@ Firebase Authentication signs customers in; Realtime Database remains the catalo
 
 ## Configuration
 
-Enable Google in Firebase Authentication for Arrow's Firebase project, select a support email, and authorize the store's Vercel domain, `localhost` for development, and any production custom domain. Use the same project's web app configuration for these public build variables:
+Enable Google in Firebase Authentication for Aerovate's Firebase project, select a support email, and authorize the store's Vercel domain, `localhost` for development, and any production custom domain. Use the same project's web app configuration for these public build variables:
 
 - `NEXT_PUBLIC_FIREBASE_API_KEY`
 - `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`

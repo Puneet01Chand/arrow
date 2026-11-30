@@ -375,3 +375,8 @@
 @media (max-width: 600px) { .admin-ui .admin-loading-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 .admin-ui .dashboard-heading { flex-direction: row; text-align: left; }
 @media (max-width: 600px) { .admin-ui .dashboard-heading { flex-direction: row; align-items: flex-start; } }
+
+/* The connection notice renders above .admin-ui, so it is styled from the
+   admin's own root stylesheet (only admin pages load it). */
+body .storage-notice { margin: 0; padding: 10px 24px; border-bottom: 1px solid rgba(232, 238, 228, 0.12); background: #121a15; color: #eef0e8; font-family: "Archivo", system-ui, sans-serif; font-size: 13.5px; }
+body .storage-notice :is(a, button) { color: #d9ff3f; }

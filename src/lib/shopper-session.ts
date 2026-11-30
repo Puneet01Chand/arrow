@@ -1,6 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { CatalogueError } from "./cloud-catalogue";
-export const SHOPPER_COOKIE = "arrow_shopper";
+export const SHOPPER_COOKIE = "aerovate_shopper";
 export const SHOPPER_SECONDS = 30 * 24 * 60 * 60;
 function sign(payload: string) {
   const secret = process.env.ADMIN_SESSION_SECRET;

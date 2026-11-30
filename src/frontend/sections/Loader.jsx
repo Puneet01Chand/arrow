@@ -4,7 +4,7 @@ import { animate } from 'animejs'
 import LiquidLogo from '../fx/LiquidLogo.jsx'
 import { flags } from '../lib/scroll.js'
 
-// The Arrow mark in liquid metal, then the curtain lifts and the shuttle drops in.
+// The Aerovate mark in liquid metal, then the curtain lifts on the hero banners.
 export default function Loader({ onLift }) {
   const [phase, setPhase] = useState('in')
 

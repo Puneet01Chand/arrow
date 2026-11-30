@@ -2,31 +2,31 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-const { firebaseDatabaseUrlMatches } = require("/tmp/arrow-local-tests/lib/firebase-database-url.js");
-const { validImageReference, validProduct } = require("/tmp/arrow-local-tests/lib/local-validation.js");
-const { isImageKitUrl, isLocalImage } = require("/tmp/arrow-local-tests/lib/image-hosts.js");
-const { products } = require("/tmp/arrow-local-tests/data/products.js");
+const { firebaseDatabaseUrlMatches } = require("/tmp/aerovate-local-tests/lib/firebase-database-url.js");
+const { validImageReference, validProduct } = require("/tmp/aerovate-local-tests/lib/local-validation.js");
+const { isImageKitUrl, isLocalImage } = require("/tmp/aerovate-local-tests/lib/image-hosts.js");
+const { products } = require("/tmp/aerovate-local-tests/data/products.js");
 
 test("service-account credentials only go to this project's own Realtime Database", () => {
   for (const url of [
-    "https://arrow-store-default-rtdb.firebaseio.com",
-    "https://arrow-store-default-rtdb.firebaseio.com/",
-    "https://arrow-store-default-rtdb.asia-southeast1.firebasedatabase.app",
-  ]) assert.equal(firebaseDatabaseUrlMatches("arrow-store", url), true, url);
+    "https://aerovate-store-default-rtdb.firebaseio.com",
+    "https://aerovate-store-default-rtdb.firebaseio.com/",
+    "https://aerovate-store-default-rtdb.asia-southeast1.firebasedatabase.app",
+  ]) assert.equal(firebaseDatabaseUrlMatches("aerovate-store", url), true, url);
   for (const url of [
     "https://skywarriors-default-rtdb.firebaseio.com",
-    "http://arrow-store-default-rtdb.firebaseio.com",
-    "https://arrow-store-default-rtdb.firebaseio.com.evil.example",
-    "https://arrow-store.example.com",
-    "https://arrow-store-default-rtdb.firebaseio.com:8443",
-    "https://user:pass@arrow-store-default-rtdb.firebaseio.com",
-    "https://arrow-store-default-rtdb.firebaseio.com/path",
+    "http://aerovate-store-default-rtdb.firebaseio.com",
+    "https://aerovate-store-default-rtdb.firebaseio.com.evil.example",
+    "https://aerovate-store.example.com",
+    "https://aerovate-store-default-rtdb.firebaseio.com:8443",
+    "https://user:pass@aerovate-store-default-rtdb.firebaseio.com",
+    "https://aerovate-store-default-rtdb.firebaseio.com/path",
     "not a url",
-  ]) assert.equal(firebaseDatabaseUrlMatches("arrow-store", url), false, url);
+  ]) assert.equal(firebaseDatabaseUrlMatches("aerovate-store", url), false, url);
 });
 
 test("bundled artwork paths are valid image references; traversal and other paths are not", () => {
-  for (const path of ["/catalogue/ar-no-3-studio.webp", "/banners/hero-ar-no-9.webp", "/brand/arrow-badge.png"]) {
+  for (const path of ["/catalogue/ar-no-3-studio.webp", "/banners/hero-ar-no-9.webp", "/brand/aerovate-badge.png"]) {
     assert.equal(isLocalImage(path), true, path);
     assert.equal(validImageReference(path), true, path);
   }
@@ -36,8 +36,8 @@ test("bundled artwork paths are valid image references; traversal and other path
 });
 
 test("ImageKit URLs are accepted only over https from ik.imagekit.io", () => {
-  assert.equal(isImageKitUrl("https://ik.imagekit.io/arrowstore/arrow/products/a.webp"), true);
-  assert.equal(isImageKitUrl("http://ik.imagekit.io/arrowstore/a.webp"), false);
+  assert.equal(isImageKitUrl("https://ik.imagekit.io/aerovatestore/aerovate/products/a.webp"), true);
+  assert.equal(isImageKitUrl("http://ik.imagekit.io/aerovatestore/a.webp"), false);
   assert.equal(isImageKitUrl("https://ik.imagekit.io.evil.example/a.webp"), false);
   assert.equal(isImageKitUrl("https://ik.imagekit.io/"), false);
 });

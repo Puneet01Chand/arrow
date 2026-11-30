@@ -1,7 +1,7 @@
 import type { Product } from "../types/product";
 import type { LocalState } from "../types/local-store";
 import { validProduct } from "./local-validation";
-export const CATALOGUE_STORAGE_KEY = "arrow-local-v2";
+export const CATALOGUE_STORAGE_KEY = "aerovate-local-v2";
 export function persistProduct(state: LocalState, product: Product, originalSlug: string | undefined, storage: Pick<Storage, "setItem">): { state?: LocalState; error: string } {
   if (!validProduct(product)) return { error: "Check the title, image, prices, and colours before saving." };
   const existing = state.products.find(item => item.slug === product.slug);

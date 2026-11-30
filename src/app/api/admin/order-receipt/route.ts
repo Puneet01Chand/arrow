@@ -17,7 +17,7 @@ export async function GET(request:NextRequest) {
     if(!order)throw new CatalogueError('Order not found.',404);
     const headers:Record<string,string>={'Cache-Control':'private, no-store','Vary':'Cookie','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
     if(request.nextUrl.searchParams.get('format')==='pdf') {
-      const [font,logo]=await Promise.all([readFile(path.join(process.cwd(),'public/fonts/receipt-geist.ttf')),readFile(path.join(process.cwd(),'public/brand/arrow-badge.png'))]);
+      const [font,logo]=await Promise.all([readFile(path.join(process.cwd(),'public/fonts/receipt-geist.ttf')),readFile(path.join(process.cwd(),'public/brand/aerovate-badge.png'))]);
       const bytes=await receiptPdf(order,font,logo);
       return new Response(Buffer.from(bytes),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':`attachment; filename="Receipt-${id}.pdf"`}});
     }

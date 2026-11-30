@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server';
 import { firebaseAdminApp } from './firebase-admin';
 import { CatalogueError } from './cloud-catalogue';
 import { customerIdentity } from './customer-identity';
-export const CUSTOMER_COOKIE = 'arrow_customer';
+export const CUSTOMER_COOKIE = 'aerovate_customer';
 export const CUSTOMER_SESSION_SECONDS = 8 * 60 * 60;
 
 function initializationDiagnostic(error: unknown) {

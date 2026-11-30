@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import LiquidLogo from '../fx/LiquidLogo.jsx'
 import HeroGradient from '../fx/HeroGradient.jsx'
 import { useSection } from '../lib/hooks.js'
-import { scrollToId } from '../lib/scroll.js'
+import Link from 'next/link'
 
 export default function Close() {
   const ref = useSection('close')
@@ -21,20 +21,13 @@ export default function Close() {
       </div>
       <div className="wrap close__wrap" ref={box}>
         <h2 id="close-title" className="sr-only">
-          Arrow shuttlecocks
+          Aerovate shuttlecocks
         </h2>
-        <div className="close__mark">{near && <LiquidLogo className="close__logo" glyph={false} label="Arrow" />}</div>
+        <div className="close__mark">{near && <LiquidLogo className="close__logo" glyph={false} label="Aerovate" />}</div>
         <p className="close__line">Feather and nylon shuttlecocks, sold by the tube.</p>
-        <a
-          href="#shop"
-          className="btn btn--primary"
-          onClick={(e) => {
-            e.preventDefault()
-            scrollToId('shop')
-          }}
-        >
-          Buy shuttles
-        </a>
+        <Link href="/products" className="btn btn--primary">
+          Shop all products
+        </Link>
       </div>
     </section>
   )

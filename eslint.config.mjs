@@ -6,7 +6,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    // The 3D home page (restored from the original Arrow site). The React
+    // The 3D home page (restored from the original Aerovate site). The React
     // Compiler rules flag patterns its animation code relies on (refs carried
     // in the cart context, refs read while rendering motion), so they stay
     // warnings here, as they were in the original project.

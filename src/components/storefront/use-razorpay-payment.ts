@@ -5,7 +5,7 @@ import { useLocalStore } from '@/components/local/local-store';
 import type { CheckoutDetails, DemoOrder, OrderCustomer } from '@/types/local-store';
 import type { PaymentCheckout } from '@/types/payment';
 import { brand } from "@/data/brand";
-const STORAGE='arrow-razorpay-checkout-v1';
+const STORAGE='aerovate-razorpay-checkout-v1';
 type Verification={razorpay_order_id:string;razorpay_payment_id:string;razorpay_signature:string};
 type CheckoutOptions={key:string;order_id:string;amount:number;currency:string;name:string;description:string;image:string;prefill:{name:string;email:string;contact:string};theme:{color:string;backdrop_color:string};handler:(details:Verification)=>void;modal:{ondismiss:()=>void;confirm_close:boolean};timeout:number};
 type CheckoutInstance={open:()=>void;on:(event:string,handler:()=>void)=>void};
@@ -118,7 +118,7 @@ export function useRazorpayPayment(customer:OrderCustomer|null,cartKey:string,ex
             resolve();
           }catch(failure){reject(failure);}
         };
-        const instance=new window.Razorpay!({key:checkout.keyId,order_id:checkout.orderId!,amount:checkout.amount,currency:checkout.currency,name:brand.legalName,image:new URL('/brand/arrow-badge.png',window.location.origin).href,description:`Order ${checkout.internalOrderId}`,prefill:prefill(checkout),theme:{color:'#A6CE39',backdrop_color:'#0D0D0D'},timeout:900,handler:values=>{void complete(values);},modal:{confirm_close:true,ondismiss:()=>{void complete();}}});
+        const instance=new window.Razorpay!({key:checkout.keyId,order_id:checkout.orderId!,amount:checkout.amount,currency:checkout.currency,name:brand.legalName,image:new URL('/brand/aerovate-badge.png',window.location.origin).href,description:`Order ${checkout.internalOrderId}`,prefill:prefill(checkout),theme:{color:'#A6CE39',backdrop_color:'#0D0D0D'},timeout:900,handler:values=>{void complete(values);},modal:{confirm_close:true,ondismiss:()=>{void complete();}}});
         instance.on('payment.failed',()=>{setError('Payment failed. Please try again in Checkout, or close it to return to your bag.');});
         instance.open();
       });

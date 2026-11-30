@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DeferredImage, DeferredGallery, uploadAdminImage} from '/tmp/arrow-image-tests/deferred-image.js';
+import {DeferredImage, DeferredGallery, uploadAdminImage} from '/tmp/aerovate-image-tests/deferred-image.js';
 const file = (name='test.png',type='image/png') => new File(['image'],name,{type});
 const url='https://ik.imagekit.io/h7hysjvds/test.png';
 test('selection and cancellation only create/revoke a local preview',()=>{

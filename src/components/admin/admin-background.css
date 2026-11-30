@@ -1,14 +1,20 @@
-/* Storefront brand palette, scoped to the authenticated admin shell. */
+/* The admin in a quieter Night Court: the store's ink, paper and court green
+   with volt kept for primary actions, Archivo and Plex Mono. Scoped to the
+   authenticated admin shell. */
 .admin-ui .admin-shell {
-  --admin-bg: #0D0D0D;
-  --admin-ink: #FFFFFF;
-  --admin-muted: #C3C3C3;
-  --admin-border: #414141;
-  --admin-surface: #2F2F2F;
-  --admin-surface-raised: #202020;
-  --admin-lime: #A6CE39;
-  --admin-lime-hover: #B8DE53;
-  --admin-lime-soft: rgb(166 206 57 / 12%);
+  --admin-bg: #070908;
+  --admin-ink: #eef0e8;
+  --admin-muted: #a3ada5;
+  --admin-border: rgba(232, 238, 228, 0.12);
+  --admin-surface: #0e1511;
+  --admin-surface-raised: #121a15;
+  --admin-input: #0a0e0c;
+  --admin-court: #2c8a5e;
+  --admin-court-soft: rgba(44, 138, 94, 0.16);
+  --admin-lime: #d9ff3f;
+  --admin-lime-hover: #e6ff7a;
+  --admin-lime-ink: #0b0f05;
+  --admin-lime-soft: rgba(217, 255, 63, 0.1);
   --admin-red: var(--admin-lime);
   --admin-red-soft: var(--admin-lime-soft);
   --accent: var(--admin-lime);
@@ -25,7 +31,6 @@
 }
 .admin-ui .admin-shell .admin-body { position: relative; z-index: 1; background: transparent; }
 .admin-ui .admin-shell :is(.admin-sidebar,.admin-topbar,.admin-dialog,.admin-dialog-heading) { background: var(--admin-bg); border-color: var(--admin-border); color: var(--admin-ink); }
-.admin-ui .admin-shell .admin-sidebar-brand .brand-logo img { filter: brightness(0) invert(1); }
 .admin-ui .admin-shell :is(.admin-panel,.metric-card,.admin-filter-bar,.settings-panel,.promotion-card,.admin-coupon-summary > div,.admin-banner-preview,.admin-toast) { background: var(--admin-surface); border-color: var(--admin-border); color: var(--admin-ink); }
 .admin-ui .admin-shell :is(.dashboard-heading h1,.panel-heading h2,.admin-breadcrumb strong,.admin-product-identity a,.admin-order-id,.admin-stock-list strong,.admin-discount-value,.admin-form-section-heading h3,.admin-danger-zone h2,.admin-toast strong) { color: var(--admin-ink); }
 .admin-ui .admin-shell :is(.admin-kicker,.dashboard-heading .admin-kicker,.admin-nav-group > p,.dashboard-heading p:not(.admin-kicker),.admin-local-note,.metric-card > div,.metric-card small,.panel-heading p:not(.admin-kicker),.admin-sidebar-brand > span,.admin-profile small,.admin-breadcrumb,.admin-session-label,.admin-stock-list small,.admin-workspace-footnote,.catalogue-note,.admin-form-section-heading p,.admin-settings-description,.settings-panel p,.order-detail > p,.order-detail li,.order-detail li span,.admin-toast p) { color: var(--admin-muted); }
@@ -34,23 +39,23 @@
 .admin-ui .admin-shell :is(.button-outline,.admin-store-shortcut,.date-selector,.demo-pill,.admin-metric-icon,.order-detail dl,.admin-data-counts) { background: var(--admin-surface-raised); color: var(--admin-muted); border-color: var(--admin-border); }
 .admin-ui .admin-shell :is(th,td,.chart-data,.admin-quick-actions a,.admin-stock-list a,.editor-form fieldset,.admin-form-section,.admin-data-counts > div,.order-detail li,.order-detail dl > div:last-child,.variant-editor) { border-color: var(--admin-border); }
 .admin-ui .admin-shell th { background: var(--admin-surface-raised); color: var(--admin-muted); }
-.admin-ui .admin-shell td { color: #D7DAE0; }
+.admin-ui .admin-shell td { color: #d6dcd3; }
 .admin-ui .admin-shell :is(.chart-axis,.chart-column > span,.chart-data,.admin-collection-cell,.admin-stock-count,.admin-coupon-summary span,.admin-coupon-period,.admin-coupon-period span:last-child,.admin-coupon-identity span,.admin-banner-preview-copy > p:not(.admin-kicker),.admin-banner-preview-copy small) { color: var(--admin-muted); }
 .admin-ui .admin-shell .chart-bars { background: repeating-linear-gradient(to top,transparent 0,transparent calc(50% - 1px),var(--admin-border) calc(50% - 1px),var(--admin-border) 50%); }
-.admin-ui .admin-shell :is(input:not([type=checkbox]):not([type=file]),select,textarea) { background-color: #181818; color: var(--admin-ink); border-color: var(--admin-border); color-scheme: dark; }
+.admin-ui .admin-shell :is(input:not([type=checkbox]):not([type=file]),select,textarea) { background-color: var(--admin-input); color: var(--admin-ink); border-color: var(--admin-border); color-scheme: dark; }
 .admin-ui .admin-shell :is(input,textarea)::placeholder { color: var(--admin-muted); }
-.admin-ui .admin-shell select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='1.7'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.admin-ui .admin-shell select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EEF0E8' stroke-width='1.7'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
 .admin-ui .admin-shell .editor-form :is(input,textarea):disabled { background: var(--admin-surface-raised); color: var(--admin-muted); }
 .admin-ui .admin-shell .admin-dialog::backdrop { background: rgb(0 0 0 / 75%); }
 .admin-ui .admin-shell .admin-subtle-link { color: var(--admin-lime); }
 /* Preserve clear controls and semantic status colours on the dark canvas. */
-.admin-ui .admin-shell .skip-link { background: #A6CE39; color: #0D0D0D; }
+.admin-ui .admin-shell .skip-link { background: var(--admin-lime); color: var(--admin-lime-ink); }
 .admin-ui .admin-shell :is(.text-button,.text-link,.admin-product-identity small,.admin-image-controls > p,.admin-data-counts span,.admin-danger-zone p:not(.admin-kicker),.admin-stock-empty,.admin-stock-empty h3,.promotion-card > p) { color: var(--admin-muted); }
 .admin-ui .admin-shell :is(.admin-coupon-identity strong,.promotion-card > strong) { color: var(--admin-ink); border-color: var(--admin-border); }
 .admin-ui .admin-shell .text-button:hover { color: var(--admin-ink); }
-.admin-ui .admin-shell .admin-nav-group > a small { color: #4B5563; }
+.admin-ui .admin-shell .admin-nav-group > a small { color: var(--admin-muted); }
 .admin-ui .admin-shell .editor-form .image-upload-label { background: var(--admin-surface-raised); color: var(--admin-ink); border-color: var(--admin-border); }
-.admin-ui .admin-shell .admin-image-preview { color: #515966; }
+.admin-ui .admin-shell .admin-image-preview { color: var(--admin-muted); }
 .admin-ui .admin-shell .form-success { color: var(--admin-lime); }
 .admin-ui .admin-shell .order-status.processing { color: var(--admin-muted); }
 .admin-ui .admin-shell :is(.order-status.delivered,.admin-status-active,.admin-coupon-status.active) { color: var(--admin-lime); }
@@ -64,22 +69,22 @@
 /* Match the storefront's lime actions, charcoal surfaces and neutral text. */
 .admin-ui .admin-shell :focus-visible { outline-color: var(--admin-lime); }
 .admin-ui .admin-shell :is(input,textarea,select):focus { border-color: var(--admin-lime); box-shadow: 0 0 0 3px var(--admin-lime-soft); }
-.admin-ui .admin-shell .button-dark { background: var(--admin-lime); border-color: var(--admin-lime); color: var(--admin-bg); }
-.admin-ui .admin-shell .button-dark:hover { background: var(--admin-lime-hover); border-color: var(--admin-lime-hover); color: var(--admin-bg); }
+.admin-ui .admin-shell .button-dark { background: var(--admin-lime); border-color: var(--admin-lime); color: var(--admin-lime-ink); }
+.admin-ui .admin-shell .button-dark:hover { background: var(--admin-lime-hover); border-color: var(--admin-lime-hover); color: var(--admin-lime-ink); }
 .admin-ui .admin-shell .button-outline:hover { border-color: var(--admin-lime); }
-.admin-ui .admin-shell .admin-nav-group > a.active { color: var(--admin-lime); background: var(--admin-lime-soft); }
-.admin-ui .admin-shell .admin-nav-group > a.active::before { background: var(--admin-lime); }
+.admin-ui .admin-shell .admin-nav-group > a.active { color: var(--admin-ink); background: var(--admin-court-soft); }
+.admin-ui .admin-shell .admin-nav-group > a.active::before { background: var(--admin-court); }
 .admin-ui .admin-shell :is(.admin-avatar,.admin-toast-icon,.admin-form-section-heading > span,.metric-card:first-child .admin-metric-icon) { background: var(--admin-lime-soft); color: var(--admin-lime); }
 .admin-ui .admin-shell .admin-sidebar-brand { border-color: var(--admin-border); }
 .admin-ui .admin-shell .admin-sidebar-brand i { background: var(--admin-lime); }
-.admin-ui .admin-shell .admin-nav-group > a small { background: var(--admin-surface-raised); color: #AAAAAA; }
-.admin-ui .admin-shell .chart-column > div { background: var(--admin-lime); }
-.admin-ui .admin-shell .chart-column:is(:nth-child(4),:nth-child(6)) > div { background: #B8DE53; }
-.admin-ui .admin-shell .chart-column:hover > div { background: #D0EC8A; }
+.admin-ui .admin-shell .admin-nav-group > a small { background: var(--admin-surface-raised); color: var(--admin-muted); }
+.admin-ui .admin-shell .chart-column > div { background: var(--admin-court); }
+.admin-ui .admin-shell .chart-column:is(:nth-child(4),:nth-child(6)) > div { background: #3aa673; }
+.admin-ui .admin-shell .chart-column:hover > div { background: var(--admin-lime); }
 .admin-ui .admin-shell :is(.text-link,.admin-subtle-link) { color: var(--admin-lime); }
 .admin-ui .admin-shell :is(.text-link,.text-button,.admin-subtle-link):hover { color: var(--admin-lime-hover); }
 .admin-ui .admin-shell .form-error { color: var(--admin-ink); }
-.admin-ui .admin-shell ::selection { background: var(--admin-lime); color: var(--admin-bg); }
+.admin-ui .admin-shell ::selection { background: var(--admin-lime); color: var(--admin-lime-ink); }
 
 /* Keep upload feedback legible against the authenticated admin's dark palette. */
 .admin-ui .admin-shell .admin-image-controls > .form-error { color: var(--admin-ink); background: var(--admin-surface-raised); border: 1px solid var(--admin-muted); }
@@ -100,19 +105,123 @@
 .admin-ui .admin-shell .admin-danger-zone .admin-kicker { color: var(--admin-muted); }
 .admin-ui .admin-shell .admin-danger-button { background: var(--admin-surface-raised); color: var(--admin-ink); border: 1px solid var(--admin-muted); }
 .admin-ui .admin-shell .admin-danger-button:hover { background: var(--admin-surface); border-color: var(--admin-lime); }
-.admin-ui .admin-shell .admin-preview-cta { background: var(--admin-lime); color: var(--admin-bg); }
+.admin-ui .admin-shell .admin-preview-cta { background: var(--admin-lime); color: var(--admin-lime-ink); }
 .admin-ui .admin-shell :is(.admin-product-flags small,.admin-stock-count.is-low) { color: var(--admin-muted); border-color: var(--admin-border); }
 
-.admin-ui .admin-shell .admin-toast { background:#A6CE39; border-color:#A6CE39; color:#0D0D0D; }
-.admin-ui .admin-shell .admin-toast :is(strong,p,.icon-button) { color:#0D0D0D; }
-.admin-ui .admin-shell .admin-toast-icon { color:#0D0D0D; background:rgb(13 13 13 / 10%); }
-.admin-ui .admin-shell .admin-toast .icon-button:hover { color:#0D0D0D; background:rgb(13 13 13 / 10%); }
+.admin-ui .admin-shell .admin-toast { background:var(--admin-lime); border-color:var(--admin-lime); color:var(--admin-lime-ink); }
+.admin-ui .admin-shell .admin-toast :is(strong,p,.icon-button) { color:var(--admin-lime-ink); }
+.admin-ui .admin-shell .admin-toast-icon { color:var(--admin-lime-ink); background:rgb(11 15 5 / 10%); }
+.admin-ui .admin-shell .admin-toast .icon-button:hover { color:var(--admin-lime-ink); background:rgb(11 15 5 / 10%); }
 
 /* Toasts are siblings of .admin-shell inside the provider. */
-.admin-ui .admin-toast.admin-brand-toast { background:#A6CE39; border-color:#A6CE39; color:#0D0D0D; }
-.admin-ui .admin-toast.admin-brand-toast :is(strong,p,.icon-button) { color:#0D0D0D; }
-.admin-ui .admin-toast.admin-brand-toast .admin-toast-icon { background:rgb(13 13 13 / 10%); color:#0D0D0D; }
-.admin-ui .admin-toast.admin-brand-toast .icon-button:hover { background:rgb(13 13 13 / 10%); color:#0D0D0D; }
-.admin-ui .admin-toast.admin-brand-toast :focus-visible { outline-color:#0D0D0D; }
+.admin-ui .admin-toast.admin-brand-toast { background:var(--admin-lime); border-color:var(--admin-lime); color:var(--admin-lime-ink); }
+.admin-ui .admin-toast.admin-brand-toast :is(strong,p,.icon-button) { color:var(--admin-lime-ink); }
+.admin-ui .admin-toast.admin-brand-toast .admin-toast-icon { background:rgb(11 15 5 / 10%); color:var(--admin-lime-ink); }
+.admin-ui .admin-toast.admin-brand-toast .icon-button:hover { background:rgb(11 15 5 / 10%); color:var(--admin-lime-ink); }
+.admin-ui .admin-toast.admin-brand-toast :focus-visible { outline-color:var(--admin-lime-ink); }
 
-.admin-ui .admin-shell .order-status.cancelled { color: #fca5a5; background: rgb(239 68 68 / 12%); border: 1px solid rgb(239 68 68 / 35%); }
+.admin-ui .admin-shell .order-status.cancelled { color: #ffb4a6; background: rgba(255, 157, 143, 0.08); border: 1px solid rgba(255, 157, 143, 0.35); }
+
+/* ---------- Night Court refinements ---------- */
+.admin-ui {
+  font-family: "Archivo", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.admin-ui .admin-shell {
+  --admin-mono: "Plex Mono", ui-monospace, monospace;
+  --admin-r: 16px;
+  font-size: 15.5px;
+}
+.admin-ui .admin-shell .admin-sidebar-brand {
+  display: grid;
+  gap: 10px;
+}
+.admin-ui .admin-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--admin-ink);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 17px;
+  letter-spacing: 0.14em;
+}
+.admin-ui .admin-shell :is(.admin-kicker, .admin-nav-group > p, th, .demo-pill, .admin-session-label, .admin-workspace-footnote, .chart-axis, .chart-column > span) {
+  font-family: var(--admin-mono);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.admin-ui .admin-shell :is(.admin-kicker, .admin-nav-group > p, th, .demo-pill, .admin-session-label) {
+  font-size: 11px;
+}
+.admin-ui .admin-shell .admin-kicker {
+  color: var(--admin-lime);
+}
+.admin-ui .admin-shell :is(.dashboard-heading h1, .admin-dialog-heading h2) {
+  font-weight: 760;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+}
+.admin-ui .admin-shell .dashboard-heading h1 {
+  font-size: clamp(28px, 2.6vw, 36px);
+}
+.admin-ui .admin-shell :is(.panel-heading h2, .admin-form-section-heading h3) {
+  font-weight: 700;
+  font-stretch: 106%;
+  letter-spacing: -0.01em;
+}
+.admin-ui .admin-shell .metric-card strong {
+  font-weight: 760;
+  font-stretch: 110%;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.admin-ui .admin-shell td {
+  font-variant-numeric: tabular-nums;
+}
+.admin-ui .admin-shell :is(.admin-panel, .metric-card, .admin-filter-bar, .settings-panel, .promotion-card, .admin-banner-preview) {
+  border-radius: var(--admin-r);
+  box-shadow: none;
+}
+.admin-ui .admin-shell .admin-sidebar {
+  background: var(--admin-bg);
+}
+.admin-ui .admin-shell .admin-topbar {
+  background: rgba(7, 9, 8, 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+.admin-ui .admin-shell .admin-nav-group > a {
+  border-radius: 10px;
+}
+.admin-ui .admin-shell :is(.button, .admin-store-shortcut) {
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 160ms, border-color 160ms, color 160ms, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.admin-ui .admin-shell .button {
+  padding-inline: 18px;
+}
+.admin-ui .admin-shell .button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.admin-ui .admin-shell :is(input:not([type=checkbox]):not([type=file]):not([type=radio]), select, textarea) {
+  border-radius: 12px;
+}
+.admin-ui .admin-shell :is(.icon-button, .date-selector) {
+  border-radius: 10px;
+}
+.admin-ui .admin-shell .admin-avatar {
+  font-family: var(--admin-mono);
+  font-size: 11.5px;
+}
+.admin-ui .admin-shell .admin-dialog {
+  border-radius: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-ui .admin-shell .button {
+    transition: none;
+  }
+}
+

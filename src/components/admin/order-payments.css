@@ -3,5 +3,5 @@
 .admin-ui .admin-payment-details p { margin-block: 10px; }
 .admin-ui .admin-payment-details dd { overflow-wrap: anywhere; }
 
-.admin-ui .admin-shell .admin-payment-badge[data-payment-status="captured"] { color: #86efac; background: rgb(34 197 94 / 12%); border-color: rgb(34 197 94 / 35%); }
-.admin-ui .admin-shell .admin-payment-badge:is([data-payment-status="cancelled"],[data-payment-status="failed"]) { color: #fca5a5; background: rgb(239 68 68 / 12%); border-color: rgb(239 68 68 / 35%); }
+.admin-ui .admin-shell .admin-payment-badge[data-payment-status="captured"] { color: #eef0e8; background: rgba(44, 138, 94, 0.16); border-color: rgba(44, 138, 94, 0.55); }
+.admin-ui .admin-shell .admin-payment-badge:is([data-payment-status="cancelled"],[data-payment-status="failed"]) { color: #ffb4a6; background: rgba(255, 157, 143, 0.08); border-color: rgba(255, 157, 143, 0.35); }

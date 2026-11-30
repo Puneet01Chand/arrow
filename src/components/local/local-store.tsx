@@ -53,7 +53,7 @@ export function LocalStoreProvider({children}:{children:React.ReactNode}) {
   const [online,setOnline]=useState(false);
   const [error,setError]=useState('');
   const [today,setToday]=useState('2026-10-14');
-  const [browserCart]=useState(()=>new BrowserCart(async()=>({error:'Your cart is connecting.'}),async task=>navigator.locks?await navigator.locks.request('arrow-cart-sync',task):await task()));
+  const [browserCart]=useState(()=>new BrowserCart(async()=>({error:'Your cart is connecting.'}),async task=>navigator.locks?await navigator.locks.request('aerovate-cart-sync',task):await task()));
   const browserSnapshot=useSyncExternalStore(browserCart.subscribe,browserCart.getSnapshot,browserCart.getSnapshot);
   const displayedState={...store.data,cart:admin?store.data.cart:browserSnapshot.cart};
   const legacy=useRef<LocalState>(initialState);
@@ -79,12 +79,12 @@ export function LocalStoreProvider({children}:{children:React.ReactNode}) {
   },[browserCart,store.loaded,ready,loadedScope,admin,preview]);
   useEffect(()=>{
     try {
-      const backup=localStorage.getItem('arrow-workspace-backup-v1');
+      const backup=localStorage.getItem('aerovate-workspace-backup-v1');
       const raw=backup??localStorage.getItem(CATALOGUE_STORAGE_KEY);
       legacy.current=(raw?parseSnapshot(raw):null)??initialState;
-      const productsBackup=localStorage.getItem('arrow-product-backup-v1');
+      const productsBackup=localStorage.getItem('aerovate-product-backup-v1');
       if(productsBackup){try{const products=JSON.parse(productsBackup);if(Array.isArray(products)&&products.every(validProduct))legacy.current={...legacy.current,products};}catch{/* Keep validated legacy data. */}}
-      if(!backup)localStorage.setItem('arrow-workspace-backup-v1',JSON.stringify({version:2,state:legacy.current}));
+      if(!backup)localStorage.setItem('aerovate-workspace-backup-v1',JSON.stringify({version:2,state:legacy.current}));
     }catch{/* Browser storage is optional; all live data is fetched from Firebase. */}
     dispatch({type:'loaded'});
   },[]);

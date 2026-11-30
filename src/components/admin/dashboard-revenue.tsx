@@ -25,10 +25,10 @@ export function DashboardRevenue({orders,ready}:{orders:DemoOrder[];ready:boolea
     <div className="neon-chart-plot">
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${id}-title ${id}-description`}>
         <title id={`${id}-title`}>{`Delivered order revenue over the last ${days} days`}</title><desc id={`${id}-description`}>{formatPrice(data.total)} total. Daily totals grouped by order date in India.</desc>
-        <defs><linearGradient id={`${id}-area`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#91f500" stopOpacity=".48"/><stop offset="100%" stopColor="#5ed300" stopOpacity=".03"/></linearGradient></defs>
+        <defs><linearGradient id={`${id}-area`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#2c8a5e" stopOpacity=".42"/><stop offset="100%" stopColor="#2c8a5e" stopOpacity="0"/></linearGradient></defs>
         {Array.from({length:5},(_,index)=>{const value=ceiling/4*index,y=top+plotHeight-index/4*plotHeight;return <g key={index}><line x1={left} x2={left+plotWidth} y1={y} y2={y} className="neon-chart-grid"/><text x={left-12} y={y+4} textAnchor="end" className="neon-chart-label">{compact(value)}</text></g>;})}
-        <path d={area} fill={`url(#${id}-area)`}/><path d={path} fill="none" stroke="#9cf800" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/>
-        {points.filter(point=>point.total>0).map(point=><circle key={point.date} cx={point.x} cy={point.y} r={4} fill="#e8ffbd" stroke="#80dc00" strokeWidth="2"><title>{`${point.date}: ${formatPrice(point.total)}`}</title></circle>)}
+        <path d={area} fill={`url(#${id}-area)`}/><path d={path} fill="none" stroke="#3aa673" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"/>
+        {points.filter(point=>point.total>0).map(point=><circle key={point.date} cx={point.x} cy={point.y} r={4} fill="#d9ff3f" stroke="#070908" strokeWidth="2"><title>{`${point.date}: ${formatPrice(point.total)}`}</title></circle>)}
         {[0,.2,.4,.6,.8,1].map((part,index)=>{const point=points[Math.round(part*(points.length-1))];return <text key={index} x={point.x} y={height-9} textAnchor={index===0?'start':index===5?'end':'middle'} className="neon-chart-label">{new Intl.DateTimeFormat('en',{month:'short',day:'numeric',timeZone:'Asia/Kolkata'}).format(new Date(point.date+'T12:00:00+05:30'))}</text>;})}
       </svg>
       {ready&&data.total===0&&<p className="neon-chart-empty">No paid delivery revenue in this period.</p>}

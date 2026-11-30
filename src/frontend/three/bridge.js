@@ -4,9 +4,6 @@
 // to the projected screen position of each part every frame.
 export const anatomyLabels = new Map()
 
-// The flight path, sampled in pixels relative to the pinned flight stage.
-export const flightPath = { pts: [], ready: false, stageW: 0, stageH: 0, offsetY: 0 }
-
 // The craft section's callouts (id -> { el, def }) and its section and pinned
 // stage elements; the stage positions the callouts and the glow every frame.
 export const craftMarks = new Map()

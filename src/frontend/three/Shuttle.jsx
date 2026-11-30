@@ -19,9 +19,9 @@ export const MODEL_HEIGHT = DIM.corkTop + DIM.height // about 8.7
 export const PIVOT_Y = -3.9 // turns about a point a little below the middle, like the real thing
 
 const VARIANTS = {
-  tournament: { feather: 'goose', thread: '#2C8A5E', band: (s) => `ARROW TOURNAMENT  ${s}`, ink: '#1f6e4b', cork: '#ffffff' },
-  club: { feather: 'duck', thread: '#cfcbbf', band: (s) => `ARROW CLUB  ${s}`, ink: '#2b2f2c', cork: '#c9b39a' },
-  training: { feather: null, thread: null, band: () => `ARROW TRAINING`, ink: '#2C8A5E', cork: '#ffffff' },
+  tournament: { feather: 'goose', thread: '#2C8A5E', band: (s) => `AEROVATE TOURNAMENT  ${s}`, ink: '#1f6e4b', cork: '#ffffff' },
+  club: { feather: 'duck', thread: '#cfcbbf', band: (s) => `AEROVATE CLUB  ${s}`, ink: '#2b2f2c', cork: '#c9b39a' },
+  training: { feather: null, thread: null, band: () => `AEROVATE TRAINING`, ink: '#2C8A5E', cork: '#ffffff' },
 }
 const CAP_INK = { Green: '#2a9a55', Blue: '#2f6fd6', Red: '#d8432f' }
 const SKIRT = { Yellow: '#e9f43c', White: '#f3f3ee' }

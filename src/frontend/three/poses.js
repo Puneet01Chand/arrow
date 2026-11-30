@@ -1,5 +1,4 @@
 import { getSections, viewport, smooth, lerp, clamp, easeInOut, flags, easeOut } from '../lib/scroll.js'
-import { flightPath } from './bridge.js'
 
 // Where the one shuttle sits in each section. x and y are fractions of the
 // viewport from its centre (y up), s is the model's height as a fraction of
@@ -8,13 +7,11 @@ import { flightPath } from './bridge.js'
 const P = (o) => ({ x: 0, y: 0, s: 0.5, rx: 0, ry: 0, rz: 0, e: 0, spin: 0.3, ...o })
 // phones, and tablets held upright, stack the shuttle above the words
 const mobile = () => viewport.w < 760 || (viewport.w <= 1100 && viewport.h > viewport.w * 1.05)
-const tablet = () => viewport.w < 1100
 
 const POSES = {
-  hero: () =>
-    mobile()
-      ? P({ x: 0.04, y: 0.17, s: 0.3, rx: 0.2, rz: -0.42, spin: 0.35 })
-      : P({ x: tablet() ? 0.25 : 0.24, y: -0.07, s: 0.5, rx: 0.2, rz: -0.4, spin: 0.35 }),
+  // The top of the page is the banner carousel, so the shuttle waits below the
+  // screen and rises, spinning, into the parts section as the visitor scrolls.
+  hero: () => P({ x: 0.04, y: -1.08, s: 0.48, rx: 0.2, rz: -0.9, spin: 1.4 }),
 
   anatomy: (p) => {
     const e = smooth(0.1, 0.5, p)
@@ -31,14 +28,12 @@ const POSES = {
     })
   },
 
-  flight: (p) => flightPose(p),
+  // The speed guide flies its own small shuttle in its court, so this one
+  // steps off the bottom of the screen and stays off until the page ends.
+  speed: () => PARKED,
 
-  speed: () =>
-    mobile()
-      ? P({ x: 0.3, y: 0.95, s: 0.2, rx: 0.2, rz: 0.5, spin: 0.6 })
-      : P({ x: -0.25, y: -0.02, s: 0.44, rx: 0.22, rz: 0.38, spin: 0.4 }),
-
-  shop: () => P({ x: 0.1, y: 0.95, s: 0.4, rz: 0.6, spin: 0.6 }),
+  // From the speed guide to the end of the page the big shuttle stays off screen.
+  shop: () => PARKED,
 
   craft: (p) => {
     const m = mobile()
@@ -64,36 +59,11 @@ const POSES = {
     return out
   },
 
-  // From the clubs section on, the shuttle stays parked below the screen. It
-  // used to rise again in the close section, where it sat behind the logo.
   clubs: () => PARKED,
   close: () => PARKED,
 }
 
 const PARKED = P({ x: -0.1, y: -1.0, s: 0.4, rz: 0.4, spin: 0.6 })
-
-function flightPose(p) {
-  const pts = flightPath.pts
-  const m = mobile()
-  if (!flightPath.ready || pts.length < 2) return P({ s: 0.14 })
-  // stay at the racket for a moment, then fly the whole arc
-  const t = clamp((p - 0.08) / 0.84, 0, 1)
-  const f = t * (pts.length - 1)
-  const i = Math.min(pts.length - 2, Math.floor(f))
-  const k = f - i
-  const a = pts[i], b = pts[i + 1]
-  const px = lerp(a.x, b.x, k), py = lerp(a.y, b.y, k)
-  const dx = b.x - a.x, dy = b.y - a.y
-  // stage pixels -> viewport fractions (the stage is pinned at the top of the viewport)
-  const x = px / viewport.w - 0.5
-  const y = 0.5 - (py + flightPath.offsetY) / viewport.h
-  // cork leads along the path; just after the hit it is still feathers-first and turns over
-  // model -Y (the cork) along the velocity: (sin rz, -cos rz) ~ (dx, -dy)
-  let rz = Math.atan2(dx, dy)
-  const flip = 1 - smooth(0.0, 0.14, t)
-  rz += Math.PI * flip
-  return P({ x, y, s: m ? 0.09 : 0.13, rx: 0.2, rz, spin: 2.2 })
-}
 
 function mix(a, b, t) {
   const o = {}
@@ -126,8 +96,9 @@ export function targetPose(y) {
     }
     if (!pose) pose = POSES[spans[spans.length - 1].id](1)
   }
-  // hero entrance: drops in from above, spinning, once the loader lifts
-  if (flags.intro < 1) {
+  // entrance once the loader lifts, when the page opens with the shuttle on
+  // screen (a link straight to a section); in the hero it is below the screen
+  if (flags.intro < 1 && pose.y > -0.9) {
     const k = easeOut(flags.intro)
     pose = { ...pose, y: pose.y + (1 - k) * 1.1, rz: pose.rz + (1 - k) * 1.6, spin: pose.spin + (1 - k) * 6 }
   }

@@ -5,8 +5,8 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const require=createRequire(import.meta.url),ts=require('typescript');
 const {PDFDocument}=require('pdf-lib');
-const {receiptHtml}=require('/tmp/arrow-receipt-tests/lib/order-receipt.js');
-const {receiptPdf}=require('/tmp/arrow-receipt-tests/lib/order-receipt-pdf.js');
+const {receiptHtml}=require('/tmp/aerovate-receipt-tests/lib/order-receipt.js');
+const {receiptPdf}=require('/tmp/aerovate-receipt-tests/lib/order-receipt-pdf.js');
 const font=readFileSync('public/fonts/receipt-geist.ttf');
 const sample={id:'SW000001',customer:'Preview Customer',customerAccount:{email:'customer@example.com'},createdAt:'2026-11-20T10:00:00Z',status:'Processing',checkoutDetails:{firstName:'Preview',lastName:'Customer',phone:'+919876543210',address:'Example street',city:'Delhi',region:'Delhi',postalCode:'110001',country:'India'},subtotal:358,discount:20,total:387,deliveryFee:49,lines:[{name:'Tour+ Grips',variant:'Black',quantity:2,unitPrice:179}],payment:{status:'captured',razorpayPaymentId:'pay_Preview123'}};
 test('receipt uses saved quantities, discounts, delivery and payment details and escapes HTML',()=>{
@@ -34,11 +34,11 @@ test('receipt endpoint rejects unauthenticated requests before reading any order
 });
 
 test('receipt PDF bytes are stable across repeated generation for safe email retries',async()=>{
- const logo=readFileSync('public/brand/arrow-badge.png');const a=await receiptPdf(sample,font,logo),b=await receiptPdf(sample,font,logo);assert.deepEqual(a,b);
+ const logo=readFileSync('public/brand/aerovate-badge.png');const a=await receiptPdf(sample,font,logo),b=await receiptPdf(sample,font,logo);assert.deepEqual(a,b);
 });
 
 test('customer confirmation attaches the same complete receipt PDF without an admin link',async()=>{
- const {customerReceiptEmail}=require('/tmp/arrow-receipt-tests/lib/customer-receipt-email.js');
+ const {customerReceiptEmail}=require('/tmp/aerovate-receipt-tests/lib/customer-receipt-email.js');
  const pdf=await receiptPdf(sample,font),message=customerReceiptEmail({...sample,checkoutDetails:{...sample.checkoutDetails,firstName:'<Player>'}},pdf);
  assert.match(message.subject,/SW000001/);assert.match(message.html,/&lt;Player&gt;/);assert.match(message.html,/#a6ce39/);assert.doesNotMatch(message.html,/\/admin|Payment ID|pay_Preview123/);
  assert.equal(message.attachments[0].filename,'Receipt-SW000001.pdf');assert.equal(message.attachments[0].contentType,'application/pdf');assert.deepEqual(Buffer.from(message.attachments[0].content,'base64'),Buffer.from(pdf));

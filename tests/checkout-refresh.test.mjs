@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
 const require=createRequire(import.meta.url);
 const ts=require('typescript');
-const carts=require('/tmp/arrow-firebase-tests/lib/browser-cart.js');
+const carts=require('/tmp/aerovate-firebase-tests/lib/browser-cart.js');
 async function flush(){for(let i=0;i<40;i++)await Promise.resolve();}
 
 // Exercise the actual provider's mount, route changes, focus listeners and timers.

@@ -42,7 +42,7 @@ export default function Anatomy() {
       <div className="pin__stage">
         <div className="wrap anatomy__head">
           <h2 id="anatomy-title" className="h2">
-            Parts of an Arrow shuttle
+            Parts of an Aerovate shuttle
           </h2>
           <p className="lede">Five parts, each inside the limits the Laws of Badminton set for a feathered shuttle.</p>
         </div>

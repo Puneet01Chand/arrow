@@ -2,20 +2,17 @@
 // each have their own root layout, so the Night Court storefront styles never
 // load on admin pages (and moving between them is a full page load).
 import "../globals.css";
-import "./storefront-theme.css";
 import "@/frontend/styles/globals.css";
 import "./night-court.css";
+import "./court.css";
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import { brand } from "@/data/brand";
 import { LocalStoreProvider, LocalNotice } from "@/components/local/local-store";
-import { CartFeedbackProvider } from "@/components/storefront/cart-feedback";
-import { PageMotion } from "@/components/storefront/page-motion";
 import { CartProvider, FlyLayer } from "@/frontend/lib/cart.jsx";
 import Nav from "@/frontend/ui/Nav.jsx";
 import Footer from "@/frontend/sections/Footer.jsx";
 import CartDrawer from "@/frontend/ui/CartDrawer.jsx";
-import StoreScope from "@/frontend/ui/StoreScope.jsx";
 
 export const metadata: Metadata = {
   title: {
@@ -44,28 +41,24 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
         </a>
         <LocalStoreProvider>
           <CartProvider>
-            <CartFeedbackProvider>
-              <LocalNotice />
-              <Nav />
-              <StoreScope>
-                <PageMotion>{children}</PageMotion>
-              </StoreScope>
-              <Footer />
-              <CartDrawer />
-              <FlyLayer />
-              {brand.whatsapp && (
-                <a
-                  className="whatsapp-contact"
-                  href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(brand.whatsappMessage)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Chat with ${brand.name} on WhatsApp`}
-                  title="WhatsApp us"
-                >
-                  <Image src="/images/whatsapp-contact.png" alt="" width={56} height={56} unoptimized />
-                </a>
-              )}
-            </CartFeedbackProvider>
+            <LocalNotice />
+            <Nav />
+            {children}
+            <Footer />
+            <CartDrawer />
+            <FlyLayer />
+            {brand.whatsapp && (
+              <a
+                className="whatsapp-contact"
+                href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(brand.whatsappMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Chat with ${brand.name} on WhatsApp`}
+                title="WhatsApp us"
+              >
+                <Image src="/images/whatsapp-contact.png" alt="" width={56} height={56} unoptimized />
+              </a>
+            )}
           </CartProvider>
         </LocalStoreProvider>
       </body>

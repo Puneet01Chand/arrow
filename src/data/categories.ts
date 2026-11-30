@@ -23,8 +23,8 @@ export const categories: Category[] = [
   },
   {
     id: "replacement-grips",
-    name: "Replacement grips",
-    description: "Cushioned base grips in every colour.",
+    name: "Base grips",
+    description: "Cushioned Aerowrap basegrips in every colour.",
     image: assets.replacementGripCategory,
   },
 ];

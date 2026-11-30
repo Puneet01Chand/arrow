@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require=createRequire(import.meta.url);
-const {readCommerce,shopperState,cartChange,adminChange}=require('/tmp/arrow-firebase-tests/lib/cloud-commerce.js');
-const {createShopper,readShopper}=require('/tmp/arrow-firebase-tests/lib/shopper-session.js');
+const {readCommerce,shopperState,cartChange,adminChange}=require('/tmp/aerovate-firebase-tests/lib/cloud-commerce.js');
+const {createShopper,readShopper}=require('/tmp/aerovate-firebase-tests/lib/shopper-session.js');
 const shopper='a'.repeat(32),other='b'.repeat(32);
 const product={slug:'test-paddle',name:'Test paddle',description:'A test product',category:'pickleball',price:500,compareAtPrice:800,image:'https://ik.imagekit.io/h7hysjvds/paddle.png',featured:true,popular:false,status:'active',addedAt:'2026-10-01T00:00:00.000Z',variants:[{id:'blue',label:'Blue',stock:5}]};
 const coupon={id:'court10',code:'COURT10',name:'Court discount',kind:'percent',amount:10,minimum:500,startsAt:'2020-01-01',endsAt:'2099-12-31',enabled:true};
@@ -127,7 +127,7 @@ test('checkout uses only the server-verified customer, preserves the cart before
   assert.throws(()=>cartChange(result.data,shopper,command,Date.now(),{...customer,uid:'different'}),{status:403});
 });
 
-const {deliveryFee,checkoutDetailsError,cleanCheckoutDetails}=require('/tmp/arrow-firebase-tests/lib/checkout-details.js');
+const {deliveryFee,checkoutDetailsError,cleanCheckoutDetails}=require('/tmp/aerovate-firebase-tests/lib/checkout-details.js');
 const address={firstName:'Test',lastName:'Customer',phone:'+91 98765 43210',country:'India',address:'42 Example street',city:'New Delhi',region:'Delhi',postalCode:'110001'};
 const account={uid:'customer-for-delivery',name:'Google Account Name',email:'checkout@example.test'};
 test('delivery pricing applies the exact post-discount threshold',()=>{
@@ -166,7 +166,7 @@ test('delivery and totals are server-calculated; saved address remains private a
 });
 
 test('checkout reports every missing field and supports validated international phone numbers',()=>{
- const {checkoutFieldErrors}=require('/tmp/arrow-firebase-tests/lib/checkout-details.js');
+ const {checkoutFieldErrors}=require('/tmp/aerovate-firebase-tests/lib/checkout-details.js');
  const errors=checkoutFieldErrors({country:'India'});
  assert.deepEqual(Object.keys(errors),['firstName','lastName','address','city','phone','region','postalCode']);
  for(const message of Object.values(errors))assert.ok(message.length>10);

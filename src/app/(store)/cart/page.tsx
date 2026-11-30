@@ -1,12 +1,9 @@
-import { Container } from "@/components/shared/container";
-import { CartView } from "@/components/storefront/cart-view";
-export const metadata = { title: "Your shopping bag" };
-export default function CartPage() {
+import { CartPage } from "@/components/court/cart-page";
+export const metadata = { title: "Your cart" };
+export default function Page() {
   return (
     <main id="main-content">
-      <Container className="cart-page">
-        <CartView key="cart" />
-      </Container>
+      <CartPage />
     </main>
   );
 }

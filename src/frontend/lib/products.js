@@ -1,4 +1,4 @@
-// Maps a catalogue product (src/types/product.ts) onto the Arrow 3D shuttle.
+// Maps a catalogue product (src/types/product.ts) onto the Aerovate 3D shuttle.
 // Products that are not shuttlecocks have no model and show their photo.
 
 const SHUTTLE_CATEGORIES = ['feather-shuttlecocks', 'nylon-shuttlecocks']

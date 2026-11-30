@@ -536,5 +536,5 @@ body:has(.storefront-theme) > .storage-notice { background: var(--brand-charcoal
   .storefront-theme .whatsapp-contact { display: none; }
 }
 
-/* Arrow: payment methods are listed as text badges rather than hot-linked logos. */
+/* Aerovate: payment methods are listed as text badges rather than hot-linked logos. */
 .storefront-theme .footer-payment-names li { width: auto; height: auto; padding: 5px 10px; border: 1px solid var(--border-subtle); border-radius: 3px; background: transparent; color: var(--text-secondary); font-size: 11px; letter-spacing: .04em; line-height: 1.4; }

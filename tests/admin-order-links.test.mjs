@@ -5,8 +5,8 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {renderComponent,nodes,textOf,settle} from './helpers/render-hooks.mjs';
 const require=createRequire(import.meta.url),ts=require('typescript');
-const links=require('/tmp/arrow-admin-tests/lib/admin-order-link.js');
-const analytics=require('/tmp/arrow-admin-tests/lib/dashboard-analytics.js');
+const links=require('/tmp/aerovate-admin-tests/lib/admin-order-link.js');
+const analytics=require('/tmp/aerovate-admin-tests/lib/dashboard-analytics.js');
 const order=id=>({id,customer:'Test customer',createdAt:'2026-11-20T09:00:00Z',status:'Processing',lines:[],subtotal:100,discount:0,total:100});
 const baseModules={
  '@/lib/order-email-status':{orderEmailFailure:code=>`Email failed: ${code}`},

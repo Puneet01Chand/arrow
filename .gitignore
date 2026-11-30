@@ -47,3 +47,6 @@ next-env.d.ts
 # Reference project kept locally for design parity; not part of this app
 /skywarriors-main/
 /.data/
+
+# design-taste-frontend checker output and Chrome profiles
+.taste-skill/

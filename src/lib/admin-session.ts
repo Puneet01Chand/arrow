@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual, createHash } from "node:crypto";
-export const ADMIN_COOKIE = "arrow_admin";
+export const ADMIN_COOKIE = "aerovate_admin";
 export const SESSION_SECONDS = 8 * 60 * 60;
 function signature(payload: string) {
   const secret = process.env.ADMIN_SESSION_SECRET;

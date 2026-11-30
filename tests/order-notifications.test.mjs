@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {orderNotifications,NotificationFailure}=require('/tmp/arrow-payment-tests/lib/order-notifications.js');
-const {orderEmail}=require('/tmp/arrow-payment-tests/lib/order-email-template.js');
-const {readCommerce,shopperState}=require('/tmp/arrow-payment-tests/lib/cloud-commerce.js');
+const {orderNotifications,NotificationFailure}=require('/tmp/aerovate-payment-tests/lib/order-notifications.js');
+const {orderEmail}=require('/tmp/aerovate-payment-tests/lib/order-email-template.js');
+const {readCommerce,shopperState}=require('/tmp/aerovate-payment-tests/lib/cloud-commerce.js');
 function fixture(){
  let time=1770000000000,token=0,state=readCommerce({version:1,products:[]});
  const order={id:'SW000001',customer:'Test Customer',customerAccount:{uid:'test-user',name:'Test Customer',email:'customer@example.com'},checkoutDetails:{firstName:'Test',lastName:'Customer',phone:'+919876543210',country:'India',address:'Private test street',city:'Delhi',region:'Delhi',postalCode:'110001'},createdAt:'2026-11-20T10:00:00.000Z',status:'Processing',lines:[{name:'Tour Grips',variant:'Black',quantity:2,unitPrice:100}],subtotal:200,discount:0,deliveryFee:49,total:249,payment:{provider:'razorpay',mode:'test',status:'captured',amount:24900,currency:'INR',requestId:'notification-test',fingerprint:'a'.repeat(64),creation:'ready',updatedAt:'2026-11-20T10:00:00.000Z',reservedUntil:0,cartFinalized:true,capturedAt:'2026-11-20T10:00:00.000Z',razorpayOrderId:'order_Test1',razorpayPaymentId:'pay_Test1',items:[{slug:'test-product',variantId:'black',quantity:2}]},notification:{status:'pending',attempts:0}};
@@ -22,7 +22,7 @@ function fixture(){
 }
 test('one captured order sends correct branded content and persists accepted email metadata',async()=>{
  const f=fixture();assert.equal((await f.notify('SW000001')).status,'sent');assert.equal(f.messages.length,1);
- const {message,key}=f.messages[0];assert.equal(message.to,'skywarriorssports@gmail.com');assert.equal(key,'arrow/order-v1/SW000001');
+ const {message,key}=f.messages[0];assert.equal(message.to,'skywarriorssports@gmail.com');assert.equal(key,'aerovate/order-v1/SW000001');
  for(const text of ['SW000001','TEST MODE','Test Customer','customer@example.com','Tour Grips','Quantity: 2','249.00','Razorpay','captured','IST'])assert.ok(message.text.includes(text),text);
  assert.ok(message.text.includes('Private test street'));assert.ok(message.text.includes('+91 9876543210'));assert.match(message.html,/https:\/\/skywarriors.vercel.app\/admin\/orders\?order=SW000001/);assert.equal(message.subject,'[TEST MODE] New order received (#SW000001)');
  assert.match(message.html,/#0d0d0d/);assert.match(message.html,/#a6ce39/);assert.doesNotMatch(message.html,/#5397df|#2669b5/);assert.match(message.html,/max-width:640px/);
@@ -94,7 +94,7 @@ function customerFixture(){
  return {f,notify,sent,advance:()=>time+=61000,fail:value=>reject=value,changeTemplate:()=>bodyVersion++};
 }
 test('customer receives one PDF email independently of the team notification',async()=>{
- const c=customerFixture();await c.f.notify('SW000001');assert.equal((await c.notify('SW000001')).status,'sent');assert.equal(c.sent[0].message.to,'customer@example.com');assert.equal(c.sent[0].key,'arrow/customer-receipt-v1/SW000001');assert.equal(Buffer.from(c.sent[0].message.attachments[0].content,'base64').subarray(0,4).toString(),'%PDF');assert.equal(c.f.order.customerNotification.status,'sent');assert.equal(c.f.order.notification.status,'sent');await c.notify('SW000001');assert.equal(c.sent.length,1);assert.equal(c.f.messages.length,1);
+ const c=customerFixture();await c.f.notify('SW000001');assert.equal((await c.notify('SW000001')).status,'sent');assert.equal(c.sent[0].message.to,'customer@example.com');assert.equal(c.sent[0].key,'aerovate/customer-receipt-v1/SW000001');assert.equal(Buffer.from(c.sent[0].message.attachments[0].content,'base64').subarray(0,4).toString(),'%PDF');assert.equal(c.f.order.customerNotification.status,'sent');assert.equal(c.f.order.notification.status,'sent');await c.notify('SW000001');assert.equal(c.sent.length,1);assert.equal(c.f.messages.length,1);
  assert.equal(shopperState(c.f.state,'a'.repeat(32)).orders[0].customerNotification,undefined);
 });
 test('customer receipts require captured, finalized payments without issues',async()=>{

@@ -7,7 +7,7 @@ import {randomUUID} from 'node:crypto';
 
 const require=createRequire(import.meta.url);
 const ts=require('typescript');
-const recovery=require('/tmp/arrow-payment-tests/lib/payment-recovery.js');
+const recovery=require('/tmp/aerovate-payment-tests/lib/payment-recovery.js');
 const customer={uid:'customer-one',name:'Test Customer',email:'test@example.com'};
 const details={firstName:'Test',lastName:'Customer',phone:'+919876543210',country:'India',address:'Test street',city:'Delhi',region:'Delhi',postalCode:'110001'};
 const item={slug:'test-product',variantId:'blue',quantity:1};
@@ -31,8 +31,8 @@ function harness(saved,handler) {
   useEffect(effect,deps){const index=cursor++,prior=slots[index];if(!prior||deps.some((value,i)=>!Object.is(value,prior.deps[i]))){prior?.cleanup?.();const slot=slots[index]={deps};queueMicrotask(()=>{slot.cleanup=effect();});}},
   useEffectEvent(callback){const index=cursor++;if(!slots[index]){const slot=slots[index]={callback};slot.event=(...args)=>slot.callback(...args);}slots[index].callback=callback;return slots[index].event;},
  };
- const storage=new Map(saved?[['arrow-razorpay-checkout-v1',JSON.stringify(saved)]]:[]);
- const sandbox={exports:{},require(name){if(name==='react')return react;if(name==='@/components/local/local-store')return {useLocalStore:()=>store};if(name==='@/lib/payment-recovery')return recovery;if(name==='@/data/brand')return {brand:{name:'Arrow',legalName:'Arrow'}};throw new Error(name);},
+ const storage=new Map(saved?[['aerovate-razorpay-checkout-v1',JSON.stringify(saved)]]:[]);
+ const sandbox={exports:{},require(name){if(name==='react')return react;if(name==='@/components/local/local-store')return {useLocalStore:()=>store};if(name==='@/lib/payment-recovery')return recovery;if(name==='@/data/brand')return {brand:{name:'Aerovate',legalName:'Aerovate'}};throw new Error(name);},
   sessionStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},crypto:{randomUUID},URL,setTimeout,clearTimeout,
   window:{location:{origin:'http://localhost:3000'},Razorpay:class{constructor(options){this.options=options;this.events={};instances.push(this);}open(){this.opened=true;}on(event,callback){this.events[event]=callback;}}},
  };

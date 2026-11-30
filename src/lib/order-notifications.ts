@@ -68,7 +68,7 @@ export function orderNotifications(store: PaymentStore, sender: NotificationSend
           });
           if(!owned.result)return {status:'pending'};
         }
-        resendId=await sender.send({...message,from,to},`arrow/${field==='customerNotification'?'customer-receipt-v1':'order-v1'}/${id}`); }
+        resendId=await sender.send({...message,from,to},`aerovate/${field==='customerNotification'?'customer-receipt-v1':'order-v1'}/${id}`); }
       catch (error) {
         const failure=error instanceof NotificationFailure?error:new NotificationFailure('provider_unavailable');
         await store.transact(data=>({data:{...data,orders:data.orders.map(value=>{

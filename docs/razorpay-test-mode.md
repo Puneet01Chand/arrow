@@ -66,7 +66,7 @@ The user requested local implementation and deployment instructions only. No Ver
 3. Redeploy after setting the variables.
 4. On the store's Vercel deployment, the webhook route will be:
 
-   `https://<your-arrow-site>.vercel.app/api/razorpay/webhook`
+   `https://<your-aerovate-site>.vercel.app/api/razorpay/webhook`
 
    Confirm that this is still the project's production domain before configuring Razorpay. If the project uses another/custom domain, use that deployment's HTTPS origin plus `/api/razorpay/webhook`. There is no hardcoded domain in application code. The new route is not claimed deployed or publicly verified.
 5. Ensure deployment protection does not block this server-to-server endpoint. Do not disable customer/admin authentication. A browser GET to this POST-only route should return 405; unsigned POST should return 400 when configured.

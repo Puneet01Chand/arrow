@@ -1,0 +1,29 @@
+/* The Night Court faces for the admin (the store loads the same files from
+   src/frontend/styles/globals.css, which the admin does not import). */
+@font-face {
+  font-family: "Archivo";
+  src: url("../../frontend/styles/fonts/archivo-wdth.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("../../frontend/styles/fonts/archivo-rupee.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  unicode-range: U+20B9;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("../../frontend/styles/fonts/plex-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("../../frontend/styles/fonts/plex-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}

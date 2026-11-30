@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { cleanProduct, readCatalogue, changeCatalogue } = require('/tmp/arrow-firebase-tests/lib/cloud-catalogue.js');
+const { cleanProduct, readCatalogue, changeCatalogue } = require('/tmp/aerovate-firebase-tests/lib/cloud-catalogue.js');
 const product = { slug:'test-paddle', name:'Test paddle', description:'A test product', category:'pickleball', price:500, compareAtPrice:800, image:'https://ik.imagekit.io/h7hysjvds/paddle.png', featured:true, popular:false, status:'active', addedAt:'2026-10-01T00:00:00.000Z', hasVariants:true, variants:[{id:'blue',label:'Blue',color:'#0066FF',stock:5,image:'https://ik.imagekit.io/h7hysjvds/blue.png'}] };
 test('cloud records preserve colours and image URLs without legacy inventory while stripping unknown fields',()=>{const clean=cleanProduct({...product,credential:'must not persist',variants:[{...product.variants[0],unknown:'discard'}]});const expected={...product,variants:product.variants.map(variant=>{const clean={...variant};delete clean.stock;return clean;})};assert.deepEqual(clean,expected);assert.deepEqual(readCatalogue({version:1,products:[clean]}),[expected]);});
 test('invalid cloud records and malformed data fail closed',()=>{for(const value of [{...product,slug:'../path'},{...product,price:-1},{...product,image:'javascript:alert(1)'}])assert.throws(()=>cleanProduct(value)); assert.deepEqual(readCatalogue(null),[]);assert.deepEqual(readCatalogue({version:1}),[]);assert.throws(()=>readCatalogue({version:2,products:[]}));assert.throws(()=>readCatalogue({version:1,products:[product,product]}));});

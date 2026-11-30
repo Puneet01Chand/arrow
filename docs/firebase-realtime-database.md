@@ -1,10 +1,10 @@
 # Firebase Realtime Database workspace
 
-All editable commerce data lives under `/arrowCatalogue` in Realtime Database (not Firestore): ordered products, the promotional banner, coupons, saved order selections, order ownership and session-scoped carts. ImageKit stores image files; Firebase stores their URLs. Existing admin login and the public/admin visual design are retained.
+All editable commerce data lives under `/aerovateCatalogue` in Realtime Database (not Firestore): ordered products, the promotional banner, coupons, saved order selections, order ownership and session-scoped carts. ImageKit stores image files; Firebase stores their URLs. Existing admin login and the public/admin visual design are retained.
 
 ## Server setup
 
-Set `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, and `FIREBASE_DATABASE_URL` in ignored `.env.local` and the matching Vercel environment. Restart/redeploy after changes. Use Arrow's own Firebase project; the database URL must belong to `FIREBASE_PROJECT_ID` (checked in `src/lib/firebase-database-url.ts`). Existing `ADMIN_SESSION_SECRET` signs admin and separately scoped shopper cookies. Rotating it invalidates both kinds of session. No Firebase browser SDK, Firebase Auth or Firebase Storage is required.
+Set `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, and `FIREBASE_DATABASE_URL` in ignored `.env.local` and the matching Vercel environment. Restart/redeploy after changes. Use Aerovate's own Firebase project; the database URL must belong to `FIREBASE_PROJECT_ID` (checked in `src/lib/firebase-database-url.ts`). Existing `ADMIN_SESSION_SECRET` signs admin and separately scoped shopper cookies. Rotating it invalidates both kinds of session. No Firebase browser SDK, Firebase Auth or Firebase Storage is required.
 
 The official Admin SDK obtains OAuth credentials. The REST database client performs no-store reads and conditional ETag writes. Every product, workspace and cart mutation shares the same transaction boundary, so a concurrent product save cannot erase a cart, banner, coupon or order update. Requests have bounded body sizes, connection timeouts and transaction retries. The root currently has an 8 MB application limit, with 200 products, 100 coupons, 500 order records and 200 lines per cart. This is suitable for the current small catalogue; a larger shop should partition records and implement multi-location transaction design.
 
@@ -29,7 +29,7 @@ POST commands have a bounded per-instance 120/minute limiter. For a public produ
 
 Admin → Products → **Import existing browser products** imports missing product slugs without replacing database records. Admin → Settings → **Import browser workspace** similarly imports missing coupons and orders and initializes the banner only if it is absent. Run from the original browser used to edit the website. Imported legacy orders remain admin-only because their previous records have no verified shopper ownership. Imports do not deduct inventory again.
 
-The previous snapshot is retained in `arrow-workspace-backup-v1`; the earlier product backup remains supported. The original browser cart imports into that shopper's private session once, without overwriting an existing remote bag. A migrated cart cannot be resurrected by reloading an old browser snapshot after checkout/clear.
+The previous snapshot is retained in `aerovate-workspace-backup-v1`; the earlier product backup remains supported. The original browser cart imports into that shopper's private session once, without overwriting an existing remote bag. A migrated cart cannot be resurrected by reloading an old browser snapshot after checkout/clear.
 
 Local storage is now only a migration backup. Live state is loaded from Firebase, refreshed on focus and every 30 seconds while visible, and immediately updated after confirmed mutations. It does not silently fall back to writing browser state. Failed writes preserve forms and report an error. The former reset action now clears only this private shopping bag and its coupon; it never resets shared products, promotions, banners or orders, and never deletes ImageKit files.
 

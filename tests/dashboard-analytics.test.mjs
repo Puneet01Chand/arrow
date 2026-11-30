@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {renderComponent,nodes,textOf,settle} from './helpers/render-hooks.mjs';
 const require=createRequire(import.meta.url);
-const {storeOrders,deliveredRevenue}=require('/tmp/arrow-admin-tests/lib/dashboard-analytics.js');
+const {storeOrders,deliveredRevenue}=require('/tmp/aerovate-admin-tests/lib/dashboard-analytics.js');
 const now=Date.parse('2026-11-20T18:00:00+05:30');
 const order=(overrides={})=>({id:'SW000001',customer:'Test customer',createdAt:'2026-11-20T10:00:00+05:30',status:'Delivered',total:100,payment:{mode:'live',status:'captured',cartFinalized:true},...overrides});
 test('delivered revenue excludes test payments, unpaid, cancelled, unfinalized and flagged orders',()=>{

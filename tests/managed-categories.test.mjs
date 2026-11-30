@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {readCategories,saveCategory}=require('/tmp/arrow-firebase-tests/lib/managed-categories.js');
-const {readCommerce,adminChange}=require('/tmp/arrow-firebase-tests/lib/cloud-commerce.js');
-const {prepareProduct,createProductDraft}=require('/tmp/arrow-firebase-tests/lib/product-editor.js');
+const {readCategories,saveCategory}=require('/tmp/aerovate-firebase-tests/lib/managed-categories.js');
+const {readCommerce,adminChange}=require('/tmp/aerovate-firebase-tests/lib/cloud-commerce.js');
+const {prepareProduct,createProductDraft}=require('/tmp/aerovate-firebase-tests/lib/product-editor.js');
 test('legacy workspace gets all four starter categories',()=>{
  assert.deepEqual(readCategories(undefined).map(c=>c.id),['feather-shuttlecocks','nylon-shuttlecocks','overgrips','replacement-grips']);
  assert.equal(readCommerce({version:1,products:[]}).categories.length,4);
@@ -49,7 +49,7 @@ test('category images and descriptions persist, legacy artwork is retained and u
 });
 
 test('category deletion requires confirmation, blocks active and archived products, and does not resurrect defaults',()=>{
- const {deleteCategory}=require('/tmp/arrow-firebase-tests/lib/managed-categories.js');
+ const {deleteCategory}=require('/tmp/aerovate-firebase-tests/lib/managed-categories.js');
  const all=readCategories(undefined);
  assert.throws(()=>deleteCategory(all,[],'replacement-grips',false));
  for(const status of ['active','archived'])assert.throws(()=>deleteCategory(all,[{category:'replacement-grips',status}],'replacement-grips',true),{status:409});
@@ -61,7 +61,7 @@ test('category deletion requires confirmation, blocks active and archived produc
 });
 
 test('product deletion requires confirmation and preserves other products',()=>{
- const {changeCatalogue}=require('/tmp/arrow-firebase-tests/lib/cloud-catalogue.js');
+ const {changeCatalogue}=require('/tmp/aerovate-firebase-tests/lib/cloud-catalogue.js');
  const products=[{slug:'test-product'},{slug:'keep-product'}];
  assert.throws(()=>changeCatalogue(products,{action:'delete',slug:'test-product'}));
  assert.deepEqual(changeCatalogue(products,{action:'delete',slug:'test-product',confirmed:true}),[{slug:'keep-product'}]);

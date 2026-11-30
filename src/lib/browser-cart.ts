@@ -1,6 +1,6 @@
 import type { CartItem } from '../types/local-store';
 
-export const BROWSER_CART_KEY = 'arrow-cart-v1';
+export const BROWSER_CART_KEY = 'aerovate-cart-v1';
 type Edit = {requestId:string} & ({action:'clear'} | {action:'remove';slug:string;variantId:string} | {action:'set';slug:string;variantId:string;quantity:number});
 type Journal = {version:1;cart:CartItem[];pending:Edit[]};
 type Result = {error:string;cart?:CartItem[]};

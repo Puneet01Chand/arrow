@@ -9,7 +9,7 @@ export const heroSlides: CampaignSlide[] = [
     id: "ar-no-3-feather",
     eyebrow: "AR NO. 3 / PREMIUM A+ GRADE FEATHER",
     headline: "Fly true.\nEvery single rally.",
-    description: "Premium feather shuttlecocks with top durability, in speeds 76, 77 and 78.",
+    description: "Natural goose feathers in a solid cork base, in speeds 76 and 77.",
     cta: "Shop AR No. 3",
     label: "Shop AR No. 3 feather shuttlecocks",
     href: "/products/ar-no-3-feather-shuttlecocks",

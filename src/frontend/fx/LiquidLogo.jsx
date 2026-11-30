@@ -2,8 +2,9 @@ import React, { useEffect, useRef } from 'react'
 import fragSrc from '../shaders/liquid-logo.frag'
 import vertSrc from '../shaders/liquid-logo.vert'
 import { flags } from '../lib/scroll.js'
+import { MARK_PATH, MARK_VIEWBOX } from '@/data/brand-mark'
 
-// The liquid-metal pass from collidingScopes/liquid-logo (MIT), fed the Arrow
+// The liquid-metal pass from collidingScopes/liquid-logo (MIT), fed the Aerovate
 // mark drawn on a canvas. It animates only inside the letter shapes.
 
 const PRESET = {
@@ -22,7 +23,7 @@ const PRESET = {
   logoInteractStrength: 0.4,
 }
 
-export function drawMark(ctx, w, h, { word = 'ARROW', glyph = true } = {}) {
+export function drawMark(ctx, w, h, { word = 'AEROVATE', glyph = true } = {}) {
   ctx.clearRect(0, 0, w, h)
   ctx.fillStyle = '#fff'
   ctx.textBaseline = 'alphabetic'
@@ -33,33 +34,27 @@ export function drawMark(ctx, w, h, { word = 'ARROW', glyph = true } = {}) {
   // size the word from its measured width so any name fits the canvas
   ctx.font = '800 100px Archivo'
   const per100 = ctx.measureText(word).width / 100
-  const fontSize = Math.min(h * 0.62, (w * 0.9) / (per100 + (glyph ? 1.0 : 0)))
+  const fontSize = Math.min(h * 0.62, (w * 0.9) / (per100 + (glyph ? 1.15 : 0)))
   ctx.font = `800 ${fontSize}px Archivo`
   const tw = ctx.measureText(word).width
-  const gw = glyph ? fontSize * 0.78 : 0
+  const gw = glyph ? fontSize * 0.9 : 0
   const gap = glyph ? fontSize * 0.22 : 0
   const total = tw + gw + gap
   const x0 = (w - total) / 2
   const base = h / 2 + fontSize * 0.36
   if (glyph) {
-    // shuttle glyph: a skirt and a cork, cork down
-    const gx = x0, gt = base - fontSize * 0.74, gb = base
-    const mid = gx + gw / 2
-    ctx.beginPath()
-    ctx.moveTo(gx, gt)
-    ctx.lineTo(gx + gw, gt)
-    ctx.lineTo(mid + gw * 0.17, gb - fontSize * 0.26)
-    ctx.lineTo(mid - gw * 0.17, gb - fontSize * 0.26)
-    ctx.closePath()
-    ctx.fill()
-    ctx.beginPath()
-    ctx.arc(mid, gb - fontSize * 0.12, fontSize * 0.15, 0, Math.PI * 2)
-    ctx.fill()
+    // the Aerovate "A" mark, standing on the baseline
+    const k = gw / MARK_VIEWBOX.width
+    ctx.save()
+    ctx.translate(x0, base + fontSize * 0.08 - MARK_VIEWBOX.height * k)
+    ctx.scale(k, k)
+    ctx.fill(new Path2D(MARK_PATH), 'evenodd')
+    ctx.restore()
   }
   ctx.fillText(word, x0 + gw + gap, base)
 }
 
-export default function LiquidLogo({ className, word = 'ARROW', glyph = true, label = 'Arrow', running = true }) {
+export default function LiquidLogo({ className, word = 'AEROVATE', glyph = true, label = 'Aerovate', running = true }) {
   const ref = useRef(null)
   const loseTimer = useRef(0)
   const runRef = useRef(running)

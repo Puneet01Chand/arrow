@@ -5,11 +5,11 @@
     "questions": [
       {
         "question": "Which shuttle speed should I buy?",
-        "answer": "Feather shuttles fly faster in warm air and at altitude, so the speed number balances that out. As a guide for your hall temperature:\n• 33 °C or warmer: speed 75–76\n• 27–32 °C: speed 76\n• 22–26 °C: speed 77\n• 17–21 °C: speed 78\n• below 17 °C: speed 78–79\nIn hill towns, choose one step slower. If you are unsure, start with speed 77."
+        "answer": "Every Aerovate shuttle comes in speed 76, and AR No. 3 also comes in speed 77. Shuttles fly further in warm air and at altitude, so warmer halls need the slower number:\n• 27 °C or warmer: speed 76\n• cooler than 27 °C, or air-conditioned: speed 77 (AR No. 3)\nIn hill towns, choose one step slower. If you are unsure, start with speed 76."
       },
       {
         "question": "What is the difference between AR No. 3, No. 7 and No. 9?",
-        "answer": "AR No. 3 uses premium A+ grade feather with top durability, for match play. AR No. 7 uses select-grade feather built for drills and practice sessions. AR No. 9 gives great flight and durability for multi-shuttle training feeds, which makes it the choice for coaches and academies."
+        "answer": "AR No. 3 uses natural goose feathers in a 100% solid cork base, for club players and competitive sessions, in speeds 76 and 77. AR No. 7 uses select-grade feather built for drills and practice sessions. AR No. 9 gives great flight and durability for multi-shuttle training feeds, which makes it the choice for coaches and academies."
       },
       {
         "question": "Should I choose feather or nylon shuttlecocks?",
@@ -33,7 +33,7 @@
     "title": "Shipping policy",
     "blocks": [
       "Shipping Policy",
-      "This policy explains how Arrow delivers your order. Please review it before you buy.",
+      "This policy explains how Aerovate delivers your order. Please review it before you buy.",
       "Delivery charges: Delivery is free on orders of ₹1,999 or more after discounts. A ₹49 delivery charge applies to smaller orders. The charge is shown at checkout before you pay.",
       "Dispatch: Orders are packed and handed to our courier partners after payment is confirmed, usually within 1–2 working days.",
       "Delivery times: Most orders arrive within 3–7 working days. Remote locations can take longer.",
@@ -56,7 +56,7 @@
   "privacy": {
     "title": "Privacy policy",
     "blocks": [
-      "This policy explains what Arrow collects when you shop with us and how it is used.",
+      "This policy explains what Aerovate collects when you shop with us and how it is used.",
       "What we collect: Your name, email address and Google account identifier when you sign in; your phone number and delivery addresses when you check out; and the items, totals and status of your orders.",
       "How we use it: To process and deliver your order, send order and receipt emails, provide customer support and keep records required by law.",
       "Payments: Payments are processed by Razorpay. We do not see or store your card, UPI or bank details.",
@@ -68,7 +68,7 @@
   "terms": {
     "title": "Terms & conditions",
     "blocks": [
-      "These terms apply when you browse or buy from the Arrow online store.",
+      "These terms apply when you browse or buy from the Aerovate online store.",
       "Products and prices: We describe products and their pack sizes as accurately as we can. Prices are in Indian rupees and include applicable taxes unless stated otherwise. We may correct an obvious pricing error before an order is dispatched.",
       "Orders: An order is accepted once payment is verified. If an item becomes unavailable we will contact you and refund it in full.",
       "Payment: Payments are taken by Razorpay. Your order is confirmed only after Razorpay confirms the payment.",

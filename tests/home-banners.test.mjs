@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {initialHomeBanners,validateHomeBannerDraft,cleanHomeBanner,readBannerManager,homeBanners,activeHomeBanners,changeHomeBanners}=require('/tmp/arrow-firebase-tests/lib/home-banners.js');
-const {readCommerce,shopperState,adminChange}=require('/tmp/arrow-firebase-tests/lib/cloud-commerce.js');
-const {heroSlides}=require('/tmp/arrow-firebase-tests/data/hero-slides.js');
+const {initialHomeBanners,validateHomeBannerDraft,cleanHomeBanner,readBannerManager,homeBanners,activeHomeBanners,changeHomeBanners}=require('/tmp/aerovate-firebase-tests/lib/home-banners.js');
+const {readCommerce,shopperState,adminChange}=require('/tmp/aerovate-firebase-tests/lib/cloud-commerce.js');
+const {heroSlides}=require('/tmp/aerovate-firebase-tests/data/hero-slides.js');
 const destinations=['/products','/categories/feather-shuttlecocks','/categories/nylon-shuttlecocks','/categories/overgrips','/categories/replacement-grips','/products/ar-no-3-feather-shuttlecocks','/products/ar-no-9-feather-shuttlecocks'];
 const base=()=>initialHomeBanners();
 test('all four starter hero slides, their mobile artwork and both promotional banners are preserved',()=>{

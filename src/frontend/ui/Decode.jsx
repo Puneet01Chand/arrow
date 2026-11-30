@@ -44,8 +44,16 @@ export default function Decode({ text, active = true, delay = 0, duration = 900,
   useEffect(() => {
     if (!active || done.current) return
     done.current = true
-    const a = decode(ref.current, text, { delay, duration })
-    return () => a && a.pause && a.pause()
+    const el = ref.current
+    const a = decode(el, text, { delay, duration })
+    return () => {
+      if (!a) return
+      a.pause?.()
+      // stopped part way (unmount, or Strict Mode's second run): show the
+      // plain text and let a later run decode again
+      if (el) el.textContent = text
+      done.current = false
+    }
   }, [active, text, delay, duration])
   return (
     <Tag className={`decode ${active ? 'is-on' : ''} ${className}`}>

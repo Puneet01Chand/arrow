@@ -7,12 +7,12 @@ import {
   orderTotals,
   internalDestination,
   isSale,
-} from "/tmp/arrow-local-tests/lib/local-commerce.js";
+} from "/tmp/aerovate-local-tests/lib/local-commerce.js";
 import {
   parseSnapshot,
   validCoupon,
   validProduct,
-} from "/tmp/arrow-local-tests/lib/local-validation.js";
+} from "/tmp/aerovate-local-tests/lib/local-validation.js";
 const product = {
   slug: "test-balls",
   name: "Sample balls",
@@ -197,7 +197,7 @@ test("banner destinations allow only working local routes", () => {
     assert.equal(internalDestination(path, [product]), false);
 });
 
-import { formatPrice } from "/tmp/arrow-local-tests/lib/utils.js";
+import { formatPrice } from "/tmp/aerovate-local-tests/lib/utils.js";
 test("currency formatting preserves fractional coupon amounts and totals", () => {
   assert.equal(formatPrice(499.8), "₹499.80");
   assert.equal(formatPrice(4498.2), "₹4,498.20");

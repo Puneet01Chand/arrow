@@ -1,12 +1,9 @@
-import { Container } from "@/components/shared/container";
-import { Catalogue } from "@/components/storefront/catalogue";
-export const metadata = { title: "All products" };
+import { ShopPage } from "@/components/court/shop-page";
+export const metadata = { title: "Shop shuttlecocks and grips" };
 export default function ProductsPage() {
   return (
     <main id="main-content">
-      <Container className="catalogue-page">
-        <Catalogue key="all-products" />
-      </Container>
+      <ShopPage mode={{ kind: "all" }} />
     </main>
   );
 }

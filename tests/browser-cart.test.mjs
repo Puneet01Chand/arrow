@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {BrowserCart,BROWSER_CART_KEY,parseBrowserCart,applyCartEdits}=require('/tmp/arrow-firebase-tests/lib/browser-cart.js');
+const {BrowserCart,BROWSER_CART_KEY,parseBrowserCart,applyCartEdits}=require('/tmp/aerovate-firebase-tests/lib/browser-cart.js');
 const item={slug:'test-paddle',variantId:'blue',quantity:1};
 const edit=(quantity,id='request-12345')=>({action:'set',...item,quantity,requestId:id});
 const remove={action:'remove',slug:item.slug,variantId:item.variantId,requestId:'remove-request-1'};
@@ -70,7 +70,7 @@ test('stale refreshes cannot undo a local change, its successful sync, or remova
  assert.deepEqual(cart.getSnapshot().cart,[]);
 });
 test('cart totals recalculate locally while the server is still unavailable',async()=>{
- const {orderTotals}=require('/tmp/arrow-firebase-tests/lib/local-commerce.js');
+ const {orderTotals}=require('/tmp/aerovate-firebase-tests/lib/local-commerce.js');
  const server=deferred(),cart=new BrowserCart(()=>server.promise);
  cart.connect(storage());cart.setReady(true);
  const totals=()=>orderTotals({cart:cart.getSnapshot().cart,products:[{slug:item.slug,price:500}],couponCode:'',coupons:[]},'2026-10-21').total;

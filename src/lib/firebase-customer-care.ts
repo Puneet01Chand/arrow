@@ -15,8 +15,16 @@ export async function saveCarePage(input:unknown) {
   const{data}=await transactWorkspace(current=>({data:{...current,customerCare:updateCarePage(current.customerCare??{},input,revision,updatedAt)},result:null}));
   return data.customerCare!;
 }
+// Local design previews without Firebase (NEXT_PUBLIC_STARTER_CATALOGUE=1, as for
+// the shop) show the starter policies. Never active in production.
+const starterPreview=process.env.NODE_ENV==='development'&&process.env.NEXT_PUBLIC_STARTER_CATALOGUE==='1';
 export const getPublishedCarePage=cache(async(topic:CareTopicId)=>{
   await connection();
-  const saved=(await getWorkspace()).customerCare?.[topic];
-  return saved?.content??helpTopics[topic];
+  try {
+    const saved=(await getWorkspace()).customerCare?.[topic];
+    return saved?.content??helpTopics[topic];
+  } catch(error) {
+    if(starterPreview)return helpTopics[topic];
+    throw error;
+  }
 });

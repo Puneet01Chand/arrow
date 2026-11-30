@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createProductDraft, prepareProduct, productSlug, selectedProductVariant, productGalleryImages, productDisplayImage, productVariantImage } from "/tmp/arrow-local-tests/lib/product-editor.js";
-import { persistProduct, CATALOGUE_STORAGE_KEY } from "/tmp/arrow-local-tests/lib/product-persistence.js";
-import { parseSnapshot, validProduct } from "/tmp/arrow-local-tests/lib/local-validation.js";
+import { createProductDraft, prepareProduct, productSlug, selectedProductVariant, productGalleryImages, productDisplayImage, productVariantImage } from "/tmp/aerovate-local-tests/lib/product-editor.js";
+import { persistProduct, CATALOGUE_STORAGE_KEY } from "/tmp/aerovate-local-tests/lib/product-persistence.js";
+import { parseSnapshot, validProduct } from "/tmp/aerovate-local-tests/lib/local-validation.js";
 
 const image = "https://ik.imagekit.io/h7hysjvds/sky-warriors/products/test.png";
 const state = { couponCode: "", products: [], cart: [], orders: [], coupons: [], banner: { heading: "Play", description: "Play more", cta: "Shop", destination: "/products" } };
@@ -136,14 +136,14 @@ test('optional product content is validated before any pending image upload',()=
   assert.ok(prepareProduct({...completeDraft(),specifications:[['Origin','']]},[]).errors.specifications);
 });
 test('legacy product facts populate the editor without inventing facts for new products',async()=>{
-  const {products}=await import('/tmp/arrow-local-tests/data/products.js');
+  const {products}=await import('/tmp/aerovate-local-tests/data/products.js');
   const tec=products.find(product=>product.slug==='tec-overgrip-10-pcs');const draft=createProductDraft(tec);
   assert.match(draft.description,/synthetic overgrips/i);assert.ok(draft.specifications.some(([name,value])=>name==='Pack'&&value==='10 pieces'));assert.ok(draft.specifications.some(([name,value])=>name==='Manufacturer'&&value==='Aerovate'));
   const empty=createProductDraft();assert.equal(empty.features,'');assert.deepEqual(empty.specifications,[]);
 });
 
 test('every existing product can be edited with its preserved published facts',async()=>{
-  const {products}=await import('/tmp/arrow-local-tests/data/products.js');
+  const {products}=await import('/tmp/aerovate-local-tests/data/products.js');
   for(const product of products){const result=prepareProduct(createProductDraft(product),products,product);assert.deepEqual(result.errors,{},product.slug);assert.ok(result.product,product.slug);assert.equal(result.product.slug,product.slug);assert.deepEqual(result.product.variants,product.variants);}
 });
 

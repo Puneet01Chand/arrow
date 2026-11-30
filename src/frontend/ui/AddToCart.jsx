@@ -31,7 +31,9 @@ const Bin = () => (
   </svg>
 )
 
-export default function AddToCart({ quantity, max = MAX_QTY_PER_LINE, name = 'item', label = 'Add', onQuantityChange, onAdd, wide = false }) {
+// `block` (product pages): the closed pill fills its row and the open stepper
+// settles at openWidth beside whatever the page puts next to it.
+export default function AddToCart({ quantity, max = MAX_QTY_PER_LINE, name = 'item', label = 'Add', onQuantityChange, onAdd, wide = false, block = false, openWidth = 0 }) {
   const value = quantity
   const [direction, setDirection] = useState(1)
   const [limitHits, setLimitHits] = useState(0)
@@ -46,8 +48,8 @@ export default function AddToCart({ quantity, max = MAX_QTY_PER_LINE, name = 'it
   const plusRef = useRef(null)
   const focusNext = useRef(null)
   const open = value > 0
-  const W_CLOSED = wide ? 132 : 92
-  const W_OPEN = wide ? 140 : 116
+  const W_CLOSED = block ? '100%' : wide ? 132 : 92
+  const W_OPEN = openWidth || (wide ? 140 : 116)
 
   const commit = useCallback(
     (next) => {
@@ -129,7 +131,7 @@ export default function AddToCart({ quantity, max = MAX_QTY_PER_LINE, name = 'it
   const fade = reduceMotion ? { duration: 0 } : { duration: 0.2, ease: EASE_OUT }
 
   return (
-    <div className="atc">
+    <div className={`atc ${block ? 'atc--block' : ''} ${open ? 'is-open' : ''}`}>
       <AnimatePresence>
         {showLimit && (
           <motion.span className="atc__limit" role="status" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 2 }} transition={fade}>

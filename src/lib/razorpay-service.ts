@@ -19,7 +19,7 @@ export function paymentService(store:PaymentStore,gateway:PaymentGateway,onOrder
   }
   async function remoteFor(order:DemoOrder) {
     if(order.payment?.razorpayOrderId)return gateway.fetchOrder(order.payment.razorpayOrderId);
-    const matches=(await gateway.findOrders(order.id)).filter(r=>r.receipt===order.id&&r.notes?.application==='arrow-store'&&r.notes?.internalOrderId===order.id);
+    const matches=(await gateway.findOrders(order.id)).filter(r=>r.receipt===order.id&&r.notes?.application==='aerovate-store'&&r.notes?.internalOrderId===order.id);
     if(matches.length!==1)throw new CatalogueError('Payment order creation is still unconfirmed. Check again shortly or contact support with your order number; do not start another payment.',503);
     await attach(order.id,matches[0]);return matches[0];
   }
@@ -49,7 +49,7 @@ export function paymentService(store:PaymentStore,gateway:PaymentGateway,onOrder
       if(order.payment!.status==='captured')return observed(order);
       if(!create)return reconcile(order);
       try {
-        const remote=await gateway.createOrder({amount:order.payment!.amount,currency:'INR',receipt:order.id,notes:{application:'arrow-store',internalOrderId:order.id,mode:'test'}});
+        const remote=await gateway.createOrder({amount:order.payment!.amount,currency:'INR',receipt:order.id,notes:{application:'aerovate-store',internalOrderId:order.id,mode:'test'}});
         return await attach(order.id,remote);
       }catch{
         // A timed-out POST may have succeeded remotely. Keep one internal order
@@ -88,7 +88,7 @@ export function paymentService(store:PaymentStore,gateway:PaymentGateway,onOrder
       if(!id||!/^order_[A-Za-z0-9]{1,80}$/.test(id))throw new CatalogueError('A valid webhook order ID is required.');
       const data=await store.read();
       const remote=await gateway.fetchOrder(id);
-      if(remote.notes?.application!=='arrow-store')return {ignored:true};
+      if(remote.notes?.application!=='aerovate-store')return {ignored:true};
       const order=data.orders.find(o=>o.payment?.razorpayOrderId===id||o.id===remote.receipt&&o.id===remote.notes?.internalOrderId&&o.payment);
       if(!order)throw new CatalogueError('The webhook order is not available yet. Retry delivery.',503);
       if(order.payment?.events?.includes(eventId)){observed(order);return {duplicate:true};}

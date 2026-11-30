@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {phoneCountry,diallingCode,displayPhone}=require('/tmp/arrow-firebase-tests/lib/phone-country.js');
+const {phoneCountry,diallingCode,displayPhone}=require('/tmp/aerovate-firebase-tests/lib/phone-country.js');
 test('country hints use valid ISO codes and fall back to India without a location',()=>{
  assert.equal(phoneCountry('us'),'US');assert.equal(diallingCode(phoneCountry('US')),'+1');
  assert.equal(diallingCode(phoneCountry('GB')),'+44');assert.equal(diallingCode(phoneCountry('AE')),'+971');

@@ -11,7 +11,8 @@ function mount({customer={uid:'test-user',email:'test@example.com'},busy=false,i
   '@/components/shared/asset-image':{AssetImage:'AssetImage'},
   '@/lib/local-commerce':{cartError:()=>invalid,orderTotals:()=>({subtotal:179,total:179,discount:0,couponError:''}),isSale:()=>false},
   '@/lib/checkout-details':{deliveryFee:()=>49},'@/lib/utils':{formatPrice:value=>`₹${value}`},'@/lib/product-editor':{productVariantImage:()=>'/test.png'},
-  './use-customer-auth':{useCustomerAuth:()=>({customer,busy:false,loading:false})},'./google-sign-in':{GoogleSignIn:'GoogleSignIn'},'./content-skeleton':{ContentSkeleton:'ContentSkeleton'},
+  '@/components/court/catalogue':{shortName:name=>name,packOf:()=>''},'@/components/court/skeletons':{CartPageSkeleton:'CartPageSkeleton'},'@/components/court/use-catalogue':{cartCatalogue:products=>products},
+  './use-customer-auth':{useCustomerAuth:()=>({customer,busy:false,loading:false})},'./google-sign-in':{GoogleSignIn:'GoogleSignIn'},
   './use-razorpay-payment':{useRazorpayPayment:()=>payment},'./checkout-addresses':{CheckoutAddresses:'CheckoutAddresses'},'./checkout-confirmation':{CheckoutConfirmation:'Confirmation',CheckoutPaymentProgress:'Progress'},
  }});
  return {ui,payment,calls,addresses:()=>nodes(ui.tree,n=>n.type==='CheckoutAddresses')[0],button:()=>nodes(ui.tree,n=>n.type==='button'&&textOf(n)==='Continue to payment')[0]};
@@ -30,5 +31,14 @@ test('busy payment and invalid bag keep the direct payment button disabled',asyn
  }
 });
 test('signed-out checkout still requires authentication before delivery and payment',async()=>{
- const h=mount({customer:null});h.addresses().props.onContinue(details);await settle();assert.equal(h.button(),undefined);assert.equal(h.calls.length,0);h.ui.unmount();
+ const h=mount({customer:null});await settle();
+ // Signed out, the sign-in step is open and neither the address book nor payment is offered.
+ assert.ok(nodes(h.ui.tree,n=>n.type==='GoogleSignIn')[0]);
+ assert.equal(h.addresses(),undefined);assert.equal(h.button(),undefined);assert.equal(h.calls.length,0);h.ui.unmount();
+});
+test('the step indicator follows sign-in, address and payment',async()=>{
+ const current=ui=>nodes(ui.tree,n=>n.type==='li'&&n.props['aria-current']==='step').map(textOf);
+ const out=mount({customer:null});await settle();assert.deepEqual(current(out.ui),['1Sign in']);out.ui.unmount();
+ const h=mount();await settle();assert.deepEqual(current(h.ui),['2Address']);
+ h.addresses().props.onContinue(details);await settle();assert.match(current(h.ui)[0],/Review and pay/);h.ui.unmount();
 });

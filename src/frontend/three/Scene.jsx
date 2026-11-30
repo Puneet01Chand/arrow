@@ -86,6 +86,8 @@ function Traveler() {
     const vh = viewH(cam)
     const vw = vh * cam.aspect
     const g = outer.current
+    // parked below the screen (from the speed guide on): don't draw it at all
+    g.visible = c.y > -0.92
     g.position.set(c.x * vw, c.y * vh, 0)
     g.scale.setScalar((c.s * vh) / MODEL_HEIGHT)
 

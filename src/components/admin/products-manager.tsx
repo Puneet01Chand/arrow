@@ -62,7 +62,7 @@ function ProductsWorkspace() {
         setBusy(true); setOperationError("");
         try { const result = await importProducts(); if (result.error) setOperationError(result.error); else { setMessage("Starter catalogue loaded. Products already in Firebase were kept as they are."); notify("Starter catalogue loaded."); } }
         finally { setBusy(false); }
-      }}>{busy ? "Saving…" : "Load starter catalogue"}</button><span className="catalogue-note">Adds the starter Arrow products that are not in Firebase yet. Existing products are never replaced.</span></div>
+      }}>{busy ? "Saving…" : "Load starter catalogue"}</button><span className="catalogue-note">Adds the starter Aerovate products that are not in Firebase yet. Existing products are never replaced.</span></div>
       <SaveFeedback stage={busy ? (archive ? "Archiving product…" : "Importing products…") : ""}/>
       {(operationError || catalogueError) && <p className="form-error" role="alert">{operationError || catalogueError}</p>}
       <div className="admin-filter-bar">

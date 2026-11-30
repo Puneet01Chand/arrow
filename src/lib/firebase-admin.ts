@@ -18,10 +18,10 @@ export function firebaseConfiguration() {
   return { projectId, clientEmail, privateKey, databaseURL };
 }
 /** Root node for this store's records, so one Firebase project never mixes two stores. */
-export const DATABASE_ROOT = "arrowCatalogue";
+export const DATABASE_ROOT = "aerovateCatalogue";
 export function firebaseAdminApp() {
   const config = firebaseConfiguration();
-  return getApps().find(app => app.name === "arrow-catalogue") ?? initializeApp({ credential: cert(config), databaseURL: config.databaseURL, projectId: config.projectId }, "arrow-catalogue");
+  return getApps().find(app => app.name === "aerovate-catalogue") ?? initializeApp({ credential: cert(config), databaseURL: config.databaseURL, projectId: config.projectId }, "aerovate-catalogue");
 }
 export async function databaseRequest(init: RequestInit = {}, path = "") {
   if (path && !/^carts\/[a-f0-9]{32}$/.test(path) && !["products", "categories", "categoriesInitialized", "banner", "bannerManager"].includes(path)) throw new CatalogueError("Invalid database location.");

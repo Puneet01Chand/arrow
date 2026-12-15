@@ -5,7 +5,7 @@ const SHUTTLE_CATEGORIES = ['feather-shuttlecocks', 'nylon-shuttlecocks']
 
 export const isShuttle = (product) => SHUTTLE_CATEGORIES.includes(product.category)
 
-// "AR No. 3" → "AR NO. 3", printed on the model's band.
+// "AR No. 3" → "AR NO. 3", printed on the model's sticker (feather) or band (nylon).
 function rangeLabel(product) {
   const range = product.information?.specifications?.find(([k]) => k === 'Range')?.[1]
   const fromName = product.name.match(/\bAR\s*No\.?\s*\d+/i)?.[0]
@@ -15,9 +15,7 @@ function rangeLabel(product) {
 export function modelFor(product) {
   if (product.category === 'nylon-shuttlecocks') return { variant: 'training', label: rangeLabel(product) }
   if (product.category !== 'feather-shuttlecocks') return null
-  const label = rangeLabel(product)
-  // The top of the feather range gets the white tournament finish.
-  return { variant: /\bNO\.?\s*3$/.test(label) ? 'tournament' : 'club', label }
+  return { variant: 'feather', label: rangeLabel(product) }
 }
 
 // Speed variants are labelled "Speed 77 · medium".

@@ -53,7 +53,7 @@ function Rig({ flight, svgRef }) {
         {/* the cork's tip sits on the flight path, so it leads and lands on the floor */}
         <group position={[0, -PIVOT_Y - 0.2, 0]}>
           <group ref={body}>
-            <Shuttle variant="tournament" option="77" />
+            <Shuttle />
           </group>
         </group>
       </group>

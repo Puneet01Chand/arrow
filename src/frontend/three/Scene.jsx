@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment, Lightformer, PerspectiveCamera, View } from '@react-three/drei'
 import { Shuttle, MODEL_HEIGHT, DIM, PIVOT_Y, smooth } from './Shuttle.jsx'
+import { THREAD_AT } from './featherModel.js'
 import { targetPose } from './poses.js'
 import { pointer, viewport, flags, progressOf, getSection } from '../lib/scroll.js'
 import { anatomyLabels, productHover, craftMarks, craftStage } from './bridge.js'
@@ -47,7 +48,7 @@ function anchorPoints(e, out) {
   const ef = smooth(0, 1, e * 1.3 - 0.15)
   const vane = at(len * 0.78)
   out.feathers.set(vane.r + ef * 2.4 + 0.3, PIVOT_Y + vane.y + ef * 1.1, 0)
-  const th = at(len * 0.29)
+  const th = at(len * THREAD_AT[1])
   out.threads.set(-(th.r * (1 + e * 0.8) + 0.25 + ef * 1.2), PIVOT_Y + th.y + e * 2.8, 0)
   out.cork.set(corkR + 0.1, PIVOT_Y + 1.95 - e * 0.7, 0)
   out.cap.set(-(corkR + 0.1), PIVOT_Y + 0.55 - e * 2.3, 0)
@@ -162,7 +163,7 @@ function Traveler() {
       <Lights />
       <group ref={outer}>
         <group ref={body}>
-          <Shuttle variant="tournament" option="77" explodeRef={explode} lagGroupRef={lag} />
+          <Shuttle explodeRef={explode} lagGroupRef={lag} />
         </group>
       </group>
     </>

@@ -1,4 +1,5 @@
 import { DIM, PIVOT_Y } from './Shuttle.jsx'
+import { THREAD_AT } from './featherModel.js'
 
 // Technical callouts for "How a tube is made". Each mark is a point (or two)
 // on the shuttle, in the travelling shuttle's non-spinning group space
@@ -11,7 +12,7 @@ const Y = (y) => PIVOT_Y + y
 const tipY = corkTop + height
 // a point on the feather skirt's outline, s = 0 at the cork, 1 at the tips
 const skirt = (s) => ({ r: baseR + (tipR - baseR) * s, y: corkTop - 0.06 + height * s })
-const thread = skirt(0.29) // the upper thread row (see Shuttle.jsx)
+const thread = skirt(THREAD_AT[1]) // the upper thread row
 
 // Outward normal of the +x feather edge: the feather-length dimension line
 // runs parallel to that feather, set off from it by OFF.

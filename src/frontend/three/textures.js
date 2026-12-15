@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { MARK_PATH, MARK_VIEWBOX } from '@/data/brand-mark'
 
 // All surface detail is drawn on canvases at load, so the page needs no image files.
 
@@ -27,108 +28,72 @@ function tex(canvas, { repeat = false, srgb = true } = {}) {
   return t
 }
 
-// One feather vane: a rounded trimmed shape with barbs fanning off the rachis.
-export function featherTexture(kind = 'goose') {
-  return memo('feather-' + kind, () => {
-    const w = 256, h = 512
+// The vane's surface: fine barbs sweeping from the quill out towards the tip.
+// The outline itself is cut in geometry (see featherModel.js), so this is an
+// opaque sheet with x across the vane (the quill at 0.5) and y = 0 at its base.
+// `edge(t)` gives where the neighbouring feather's edge crosses this one, as a
+// 0..1 position across the sheet, and `side` which way it covers it: the vane
+// sits in its soft shadow there.
+export function vaneTexture(key, edge, side) {
+  return memo('vane-' + key, () => {
+    const w = 512, h = 1024
     const c = document.createElement('canvas')
     c.width = w
     c.height = h
     const g = c.getContext('2d')
-    const r = rng(kind === 'goose' ? 7 : 19)
-    const base = kind === 'goose' ? [246, 244, 236] : [232, 229, 220]
-    const shade = kind === 'goose' ? [214, 210, 198] : [196, 192, 182]
-
-    // half-width along the vane, t = 0 at the bottom of the vane, 1 at the tip
-    const hw = (t) => {
-      let v = 0.3 + 0.2 * Math.min(1, t / 0.62)
-      if (t > 0.8) v *= Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.8) / 0.2, 2))) * 0.92 + 0.08
-      return v * w * 0.98
+    g.fillStyle = '#f6f6f2'
+    g.fillRect(0, 0, w, h)
+    barbs(g, w, h, 'rgba(112,116,116,0.2)', 'rgba(255,255,255,0.5)')
+    // warmer beside the quill, where the barbs are thickest
+    const warm = g.createLinearGradient(0, 0, w, 0)
+    warm.addColorStop(0.4, 'rgba(226,222,196,0)')
+    warm.addColorStop(0.5, 'rgba(226,222,196,0.55)')
+    warm.addColorStop(0.6, 'rgba(226,222,196,0)')
+    g.fillStyle = warm
+    g.fillRect(0, 0, w, h)
+    for (let y = 0; y < h; y += 4) {
+      const x = edge(1 - y / h) * w
+      const soft = g.createLinearGradient(x - side * 70, 0, x, 0)
+      soft.addColorStop(0, 'rgba(86,92,90,0)')
+      soft.addColorStop(1, 'rgba(86,92,90,0.42)')
+      g.fillStyle = soft
+      if (side > 0) g.fillRect(x - 70, y, w - x + 70, 4)
+      else g.fillRect(0, y, x + 70, 4)
     }
-    const path = () => {
-      g.beginPath()
-      const steps = 80
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps
-        g.lineTo(w / 2 - hw(t), h - t * h)
-      }
-      for (let i = steps; i >= 0; i--) {
-        const t = i / steps
-        g.lineTo(w / 2 + hw(t), h - t * h)
-      }
-      g.closePath()
-    }
-
-    path()
-    const grad = g.createLinearGradient(0, 0, w, 0)
-    grad.addColorStop(0, `rgb(${shade})`)
-    grad.addColorStop(0.18, `rgb(${base})`)
-    grad.addColorStop(0.5, `rgb(${base.map((v) => v - 6)})`)
-    grad.addColorStop(0.82, `rgb(${base})`)
-    grad.addColorStop(1, `rgb(${shade})`)
-    g.fillStyle = grad
-    g.fill()
-
-    // barbs
-    g.save()
-    path()
-    g.clip()
-    for (let y = h; y > 0; y -= 2.2) {
-      const t = 1 - y / h
-      const spread = hw(t) + 6
-      const a = 0.09 + r() * 0.12
-      g.strokeStyle = `rgba(110,106,94,${a})`
-      g.lineWidth = 0.8
-      g.beginPath()
-      g.moveTo(w / 2, y)
-      g.quadraticCurveTo(w / 2 - spread * 0.6, y - spread * 0.25, w / 2 - spread, y - spread * 0.58)
-      g.stroke()
-      g.beginPath()
-      g.moveTo(w / 2, y)
-      g.quadraticCurveTo(w / 2 + spread * 0.6, y - spread * 0.25, w / 2 + spread, y - spread * 0.58)
-      g.stroke()
-    }
-    // soft light patches so neighbouring feathers don't read as one sheet
-    for (let i = 0; i < 6; i++) {
-      const x = w * (0.2 + r() * 0.6), y = h * r()
-      const rg = g.createRadialGradient(x, y, 0, x, y, 70)
-      rg.addColorStop(0, 'rgba(255,255,255,0.18)')
-      rg.addColorStop(1, 'rgba(255,255,255,0)')
-      g.fillStyle = rg
-      g.fillRect(0, 0, w, h)
-    }
-    g.restore()
-
-    // a few splits in the vane edge
-    g.globalCompositeOperation = 'destination-out'
-    for (let i = 0; i < 9; i++) {
-      const t = 0.15 + r() * 0.7
-      const side = r() > 0.5 ? 1 : -1
-      const x = w / 2 + side * hw(t)
-      const y = h - t * h
-      g.beginPath()
-      g.moveTo(x, y)
-      g.lineTo(x - side * (10 + r() * 16), y - 6 - r() * 10)
-      g.lineTo(x - side * 2, y - 12 - r() * 6)
-      g.closePath()
-      g.fill()
-    }
-    g.globalCompositeOperation = 'source-over'
-
-    // rachis (the centre quill)
-    const rq = g.createLinearGradient(0, h, 0, 0)
-    rq.addColorStop(0, 'rgba(250,248,240,1)')
-    rq.addColorStop(1, 'rgba(225,221,208,0.9)')
-    g.fillStyle = rq
-    g.beginPath()
-    g.moveTo(w / 2 - 3.2, h)
-    g.lineTo(w / 2 + 3.2, h)
-    g.lineTo(w / 2 + 0.8, h * 0.03)
-    g.lineTo(w / 2 - 0.8, h * 0.03)
-    g.closePath()
-    g.fill()
     return tex(c)
   })
+}
+
+// The same barbs as a height map, so they catch the light as the shuttle turns.
+export function vaneBump() {
+  return memo('vane-bump', () => {
+    const w = 512, h = 1024
+    const c = document.createElement('canvas')
+    c.width = w
+    c.height = h
+    const g = c.getContext('2d')
+    g.fillStyle = '#808080'
+    g.fillRect(0, 0, w, h)
+    barbs(g, w, h, 'rgba(0,0,0,0.6)', 'rgba(255,255,255,0.6)')
+    return tex(c, { srgb: false })
+  })
+}
+
+function barbs(g, w, h, dark, light) {
+  const r = rng(7)
+  const rise = w * 0.36
+  for (let y = -rise; y < h + rise; y += 8) {
+    const j = (r() - 0.5) * 1.6
+    for (const [ink, dy] of [[dark, 0], [light, 3.4]]) {
+      g.strokeStyle = ink
+      g.lineWidth = 2.6
+      g.beginPath()
+      g.moveTo(0, y + j + dy - rise)
+      g.quadraticCurveTo(w * 0.28, y + j + dy - rise * 0.62, w / 2, y + j + dy)
+      g.quadraticCurveTo(w * 0.72, y + j + dy - rise * 0.62, w, y + j + dy - rise)
+      g.stroke()
+    }
+  }
 }
 
 export function corkTexture() {
@@ -152,13 +117,13 @@ export function corkTexture() {
   })
 }
 
-export function leatherTexture(tone = 'white') {
-  return memo('leather-' + tone, () => {
+export function leatherTexture() {
+  return memo('leather', () => {
     const s = 256
     const c = document.createElement('canvas')
     c.width = c.height = s
     const g = c.getContext('2d')
-    g.fillStyle = tone === 'white' ? '#f1efe8' : '#e8e2d4'
+    g.fillStyle = '#f1efe8'
     g.fillRect(0, 0, s, s)
     const r = rng(11)
     for (let i = 0; i < 900; i++) {
@@ -174,8 +139,118 @@ export function leatherTexture(tone = 'white') {
   })
 }
 
-// The printed band round the cork: brand and speed, so a speed swatch
-// changes what you see on the shuttle itself.
+// The white cover on the cork: short broken creases that flow round the nose
+// like a fingerprint. Mapped from below (see coverGeometry), so nothing pinches
+// at the tip.
+export function coverTexture(kind = 'map') {
+  return memo('cover-' + kind, () => {
+    const s = 1024
+    const c = document.createElement('canvas')
+    c.width = c.height = s
+    const g = c.getContext('2d')
+    const bump = kind === 'bump'
+    g.fillStyle = bump ? '#909090' : '#f5f5f3'
+    g.fillRect(0, 0, s, s)
+    g.lineCap = 'round'
+    const r = rng(23)
+    const step = 11
+    for (let gy = 0; gy < s; gy += step * 0.72)
+      for (let gx = 0; gx < s; gx += step * 1.5) {
+        const x = gx + r() * step * 1.5, y = gy + r() * step * 0.7
+        const a = 0.35 + 0.7 * Math.sin(x * 0.0046 + 0.6) + 0.6 * Math.cos(y * 0.0052 + x * 0.0016)
+        const L = 6 + r() * 12
+        const dx = Math.cos(a) * L, dy = Math.sin(a) * L
+        const bx = -Math.sin(a) * 2.4, by = Math.cos(a) * 2.4
+        const k = 0.45 + r() * 0.55
+        for (const [ink, o] of bump
+          ? [[`rgba(0,0,0,${0.62 * k})`, 0], [`rgba(255,255,255,${0.5 * k})`, 1.3]]
+          : [[`rgba(120,122,124,${0.26 * k})`, 0], [`rgba(255,255,255,${0.5 * k})`, 1.3]]) {
+          g.strokeStyle = ink
+          g.lineWidth = 2.1
+          g.beginPath()
+          g.moveTo(x - dx / 2 + bx * o, y - dy / 2 + by * o)
+          g.quadraticCurveTo(x + bx * (o + 0.5), y + by * (o + 0.5), x + dx / 2 + bx * o, y + dy / 2 + by * o)
+          g.stroke()
+        }
+      }
+    return tex(c, { srgb: !bump })
+  })
+}
+
+// The round sticker inside the skirt. Each range has its own colour, taken from
+// product photos: AR No. 3 grey, No. 7 navy, No. 9 green. A range without a
+// photo yet gets the navy one.
+const STICKER = { 3: '#4a484b', 7: '#1a1e7c', 9: '#04764c' }
+
+// The sticker's squared lettering, as strokes in a 10 x 10 box (y down).
+const GLYPH = {
+  A: [[0, 10, 5, 0, 10, 10]],
+  E: [[10, 0, 1, 0, 0, 1, 0, 9, 1, 10, 10, 10], [0, 5, 8, 5]],
+  N: [[0, 10, 0, 0, 10, 10, 10, 0]],
+  O: [[1.5, 0, 8.5, 0, 10, 1.5, 10, 8.5, 8.5, 10, 1.5, 10, 0, 8.5, 0, 1.5, 1.5, 0]],
+  R: [[0, 10, 0, 0, 8.5, 0, 10, 1.5, 10, 4.5, 8.5, 6, 0, 6], [5, 6, 10, 10]],
+  T: [[0, 0, 10, 0], [5, 0, 5, 10]],
+  V: [[0, 0, 5, 10, 10, 0]],
+  0: [[1.5, 0, 8.5, 0, 10, 1.5, 10, 8.5, 8.5, 10, 1.5, 10, 0, 8.5, 0, 1.5, 1.5, 0]],
+  1: [[2, 2, 5, 0, 5, 10]],
+  2: [[0, 0, 8.5, 0, 10, 1.5, 10, 3.5, 8.5, 5, 1.5, 5, 0, 6.5, 0, 10, 10, 10]],
+  3: [[0, 0, 8.5, 0, 10, 1.5, 10, 8.5, 8.5, 10, 0, 10], [2, 5, 10, 5]],
+  4: [[8, 10, 8, 0, 0, 7, 10, 7]],
+  5: [[10, 0, 0, 0, 0, 4.5, 8.5, 4.5, 10, 6, 10, 8.5, 8.5, 10, 0, 10]],
+  6: [[9, 0, 1.5, 0, 0, 1.5, 0, 8.5, 1.5, 10, 8.5, 10, 10, 8.5, 10, 6, 8.5, 4.5, 0, 4.5]],
+  7: [[0, 0, 10, 0, 4, 10]],
+  8: [[1.5, 0, 8.5, 0, 10, 1.5, 10, 8.5, 8.5, 10, 1.5, 10, 0, 8.5, 0, 1.5, 1.5, 0], [0, 5, 10, 5]],
+  9: [[1, 10, 8.5, 10, 10, 8.5, 10, 1.5, 8.5, 0, 1.5, 0, 0, 1.5, 0, 4, 1.5, 5.5, 10, 5.5]],
+}
+
+function lettering(g, text, cx, y, { w, h, gap, line }) {
+  const widths = [...text].map((ch) => (ch === ' ' ? w * 0.4 : ch === '.' ? line : w))
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (text.length - 1)
+  let x = cx - total / 2
+  g.lineWidth = line
+  g.lineJoin = 'round'
+  g.lineCap = 'butt'
+  ;[...text].forEach((ch, i) => {
+    if (ch === '.') g.fillRect(x, y + h - line * 0.5, line * 1.1, line * 1.1)
+    for (const p of GLYPH[ch] ?? []) {
+      g.beginPath()
+      for (let k = 0; k < p.length; k += 2) g.lineTo(x + (p[k] / 10) * w, y + (p[k + 1] / 10) * h)
+      g.stroke()
+    }
+    x += widths[i] + gap
+  })
+}
+
+export function stickerTexture(label) {
+  return memo('sticker-' + label, () => {
+    const s = 512
+    const c = document.createElement('canvas')
+    c.width = c.height = s
+    const g = c.getContext('2d')
+    const number = label.match(/NO\.?\s*(\d+)/i)?.[1]
+    g.fillStyle = STICKER[number] ?? STICKER[7]
+    g.fillRect(0, 0, s, s)
+    g.fillStyle = g.strokeStyle = '#ffffff'
+    const k = 160 / MARK_VIEWBOX.width
+    g.save()
+    g.translate(s / 2 - 84, 52)
+    g.scale(k, k)
+    g.fill(new Path2D(MARK_PATH), 'evenodd')
+    g.restore()
+    lettering(g, 'AEROVATE', s / 2, 226, { w: 15, h: 17, gap: 7, line: 3.4 })
+    if (number) {
+      lettering(g, 'AR NO.', s / 2, 282, { w: 50, h: 52, gap: 15, line: 12 })
+      lettering(g, number, s / 2, 372, { w: 46, h: 62, gap: 14, line: 16 })
+    } else {
+      g.font = '800 46px Archivo, system-ui, sans-serif'
+      g.textAlign = 'center'
+      g.fillText(label, s / 2, 330, s * 0.8)
+    }
+    return tex(c)
+  })
+}
+
+// The printed band round the nylon shuttle's cork.
 export function bandTexture(text, ink = '#1f6e4b', paper = '#f4f3ee') {
   return memo('band-' + text + ink + paper, () => {
     const w = 1024, h = 96

@@ -47,7 +47,7 @@ export function ShuttleStudio({ product, speed }: { product: Product; speed: str
           </h2>
           <p className="studio__lede">
             Drag it to spin, or use the arrow keys.
-            {feather && " Pick a speed above and the band on the cork prints it."}
+            {feather && " Tip it towards you to see the sticker inside the skirt."}
           </p>
           <dl className="studio__facts">
             {feather ? (
@@ -86,7 +86,7 @@ export function ShuttleStudio({ product, speed }: { product: Product; speed: str
             <StudioCanvas
               variant={model.variant}
               label={model.label}
-              option={speed ?? (model.variant === "training" ? "Blue" : "77")}
+              option={speed ?? "Blue"}
               explode={explode}
               spin={spin}
               active={visible}

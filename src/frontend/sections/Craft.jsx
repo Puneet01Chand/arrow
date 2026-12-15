@@ -42,7 +42,7 @@ const STEPS = [
     title: 'Weighed and speed-sorted',
     text: 'Finished shuttles are weighed, grouped by speed and packed 12 to a tube.',
     marks: [
-      { key: 'speed', label: 'Speed 77 · 12 a tube', side: 'left' },
+      { key: 'speed', label: 'Speed 76 · 12 a tube', side: 'left' },
       { key: 'weight', label: '4.74–5.50 g', side: 'left' },
     ],
   },

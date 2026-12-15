@@ -24,7 +24,7 @@ export function Dashboard() {
     {key:'cancelled',name:'Cancelled orders',value:orders.filter(order=>order.status==='Cancelled'||order.payment?.status==='cancelled').length,icon:CircleX,note:'Order or payment cancelled',tone:'red',wave:'M0 90 C82 90 133 88 170 77 S213 70 242 55 S291 33 320 20'},
   ];
   return <section className="dashboard-neon" aria-label="Store dashboard">
-    <h1 className="sr-only">Dashboard</h1>
+    <div className="dashboard-heading"><div><p className="admin-kicker">OVERVIEW · {new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}).toUpperCase()}</p><h1>Today on court</h1><p>Orders, payments and the catalogue at a glance.</p></div></div>
     {catalogueError&&<p className="form-error" role="alert"><AlertTriangle size={16}/>{catalogueError}</p>}
     <div className="neon-metrics">{metrics.map(metric=>{const Icon=metric.icon;return <article className={`neon-metric neon-metric--${metric.tone}`} key={metric.key}>
       <div className="neon-metric-heading"><span className="neon-metric-icon"><Icon size={23}/></span><h2>{metric.name}</h2></div><strong>{ready?metric.value.toLocaleString('en-IN'):'—'}</strong><p>{metric.note}</p>

@@ -19,7 +19,7 @@ export async function uploadImage(buffer: Buffer, extension: string, kind: "prod
   const result = await client.files.upload({
     file: await toFile(buffer, fileName),
     fileName,
-    folder: `/aerovate/${kind === "product" ? "products" : kind === "category" ? "categories" : "banners"}`,
+    folder: `/Aerovate/${kind === "product" ? "products" : kind === "category" ? "categories" : "banners"}`,
     useUniqueFileName: true,
   });
   if (!result.url?.startsWith(`${configuration.endpoint}/`)) throw new Error("Unexpected delivery URL");

@@ -8,6 +8,10 @@ import { CouponsManager } from "@/components/admin/coupons-manager";
 import { BannerEditor } from "@/components/admin/banner-editor";
 import { LocalSettings } from "@/components/admin/settings";
 import { PlannedModule } from "@/components/admin/planned-module";
+// Admin pages sit behind a per-request session check and load their data in the
+// browser, so navigations into them block by design. Opt them out of instant-navigation
+// validation (Next.js's documented step for session-reading routes).
+export const instant = false;
 const modules = [
   "products",
   "orders",

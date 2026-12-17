@@ -14,6 +14,14 @@ const PARTS = [
 ]
 const AT = [0.28, 0.36, 0.44, 0.52, 0.6]
 
+// The section's headline figures, shown beside the whole shuttle before it
+// comes apart; the part labels take this side of the stage over after that.
+const GLANCE = [
+  { value: '16', unit: 'feathers', note: 'set in two thread bands' },
+  { value: '25–28', unit: 'mm', note: 'natural cork base' },
+  { value: '4.74–5.50', unit: 'g', note: 'within the Laws of Badminton' },
+]
+
 function Label({ part, index, on }) {
   const ref = useRef(null)
   useEffect(() => {
@@ -59,6 +67,19 @@ export default function Anatomy() {
             </li>
           ))}
         </ol>
+        <div className={`anatomy__glance wrap ${n > 0 ? 'is-off' : ''}`} aria-hidden="true">
+          <dl>
+            {GLANCE.map((g) => (
+              <div key={g.unit}>
+                <dt>
+                  {g.value}
+                  <span>{g.unit}</span>
+                </dt>
+                <dd>{g.note}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   )

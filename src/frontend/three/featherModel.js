@@ -125,24 +125,85 @@ export function quillGeometry(dim) {
   )
 }
 
-// One cord row: a strand passing outside the quills and one passing inside,
-// drawn together in each gap, the way the real cord is laced and then glued.
+// The quill's half-width and half-thickness at a point along the feather.
+function quillSize(s) {
+  let i = 0
+  while (i < QUILL.length - 2 && s > QUILL[i + 1][0]) i++
+  const [s0, a0, b0] = QUILL[i], [s1, a1, b1] = QUILL[i + 1]
+  const k = Math.min(1, Math.max(0, (s - s0) / (s1 - s0)))
+  return [a0 + (a1 - a0) * k, b0 + (b1 - b0) * k]
+}
+
+const CORD_R = 0.046 // the finished cord, cm
+const PLY_R = 0.032 // each of its two strands
+const PLY_OFF = CORD_R - PLY_R // strands pressed well into each other, as the glue sets them
+const PLY_PITCH = 0.17 // cm of cord per full twist of the two strands
+
+// One cord row, as the real one is tied: a two-ply twisted cord that runs
+// straight from quill to quill and takes one full wrap round each quill on the
+// way (over the face, round the back, over the face again), so it shows a
+// doubled bump outside and a collar on every quill inside. It sits at y = 0.
 export function cordGeometry(dim, s) {
   const r = radiusAt(dim, s)
-  const strand = (sign) => {
-    const pts = []
-    const per = 8
-    for (let i = 0; i < dim.count * per; i++) {
-      const phi = (i / (dim.count * per)) * Math.PI * 2
-      const k = Math.cos(phi * dim.count) // 1 on a quill, -1 in a gap
-      const onQuill = Math.min(1, Math.max(0, (k + 0.8) / 1.2))
-      const weave = sign > 0 ? 0.1 + 0.06 * onQuill : -0.04 - 0.11 * onQuill
-      const wobble = 0.02 * Math.sin(phi * 5 + s * 40) + 0.01 * Math.sin(phi * 23)
-      pts.push(new THREE.Vector3((r + weave) * Math.cos(phi), wobble, (r + weave) * Math.sin(phi)))
+  const [a, b] = quillSize(s)
+  const f = frame(dim, s)
+  const axis = new THREE.Vector3(dim.tipR - dim.baseR, dim.height, 0).normalize()
+  const hug = CORD_R * 0.8 // the cord bites into the quill and its glue a little
+  const lift = CORD_R * 1.1 // how far the two outside passes sit apart along the quill
+  const round = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.6) // flat-sided quill, rounded corners
+
+  const core = []
+  const WRAP = 30
+  for (let i = 0; i < dim.count; i++) {
+    const phi = (i / dim.count) * Math.PI * 2
+    const c = Math.cos(phi), sn = Math.sin(phi)
+    const turn = (v) => new THREE.Vector3(v.x * c - v.z * sn, v.y, v.x * sn + v.z * c)
+    const centre = turn(new THREE.Vector3(r, 0, 0))
+    const across = turn(f.across), out = turn(f.out), up = turn(axis)
+    const jitter = 0.008 * Math.sin(i * 7.3 + s * 31) // hand-tied: no two wraps sit quite level
+    // θ from the near edge (-π/2), over the face, round the back and over the
+    // face again to the far edge (5π/2); u runs 0..1 along it.
+    for (let j = 0; j <= WRAP; j++) {
+      const u = j / WRAP
+      const th = -Math.PI / 2 + u * 3 * Math.PI
+      const h = -lift * Math.sin(2 * Math.PI * u) / Math.sin(Math.PI / 3) / 2 + jitter
+      core.push(
+        centre.clone()
+          .addScaledVector(across, (a + hug) * round(Math.sin(th)))
+          .addScaledVector(out, (b + hug) * round(Math.cos(th)))
+          .addScaledVector(up, h)
+      )
     }
-    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), pts.length * 2, 0.052, 6, true)
   }
-  return mergeGeometries([strand(1), strand(-1)])
+  // Drop the doubled points where one wrap's end meets the next one's start, then
+  // add the straight runs across each gap.
+  const path = []
+  const per = WRAP + 1
+  for (let i = 0; i < dim.count; i++) {
+    for (let j = 0; j < per; j++) path.push(core[i * per + j])
+    const from = core[i * per + WRAP], to = core[((i + 1) % dim.count) * per]
+    for (const k of [0.25, 0.5, 0.75]) path.push(from.clone().lerp(to, k))
+  }
+  const curve = new THREE.CatmullRomCurve3(path, true, 'centripetal')
+
+  // Twist two strands round the cord's centre line.
+  const length = curve.getLength()
+  const twists = Math.round(length / PLY_PITCH)
+  const steps = twists * 10
+  const { normals, binormals } = curve.computeFrenetFrames(steps, true)
+  const strand = (start) => {
+    const pts = []
+    for (let k = 0; k < steps; k++) {
+      const ang = start + (k / steps) * twists * Math.PI * 2
+      pts.push(
+        curve.getPointAt(k / steps)
+          .addScaledVector(normals[k], PLY_OFF * Math.cos(ang))
+          .addScaledVector(binormals[k], PLY_OFF * Math.sin(ang))
+      )
+    }
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), steps, PLY_R, 6, true)
+  }
+  return mergeGeometries([strand(0), strand(Math.PI)])
 }
 
 // Beads of glue where the quills enter the cork.

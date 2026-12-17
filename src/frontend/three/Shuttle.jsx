@@ -129,7 +129,8 @@ export const Shuttle = forwardRef(function Shuttle(
       quill: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.35 }),
       vaneOut: vane(true),
       vaneIn: vane(false),
-      thread: new THREE.MeshPhysicalMaterial({ color: '#f4f3ec', roughness: 0.45, clearcoat: 0.7, clearcoatRoughness: 0.25 }),
+      // white cotton cord soaked in clear glue: bright, slightly glossy
+      thread: new THREE.MeshPhysicalMaterial({ color: '#f7f5ec', roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.18, sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ffffff') }),
     }
   }, [nylon, option, colour, label])
 

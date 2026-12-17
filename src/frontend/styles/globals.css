@@ -1113,6 +1113,118 @@ button {
 .anatomy__legend {
   display: none;
 }
+.anatomy__glance {
+  display: none;
+}
+/* Wide screens: the parts index fills the space under the heading and lights
+   up as each part is named, and the headline figures sit opposite the shuttle
+   until its labels take that side over. (Phones keep the legend set further down.) */
+@media (min-width: 761px) and (orientation: landscape) and (min-height: 520px), (min-width: 1101px) and (min-height: 520px) {
+  .anatomy__legend {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(32px, 7svh, 72px);
+    z-index: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 260px);
+    gap: 12px;
+    font: 500 12.5px/1.2 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .anatomy__legend::before {
+    content: 'Scroll to take it apart';
+    padding-bottom: 14px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--line-2);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: rgba(238, 240, 232, 0.45);
+  }
+  .anatomy__legend li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.35s;
+  }
+  .anatomy__legend li span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--line-2);
+    font-size: 10.5px;
+    transition: background-color 0.35s, border-color 0.35s, color 0.35s;
+  }
+  .anatomy__legend li.is-on {
+    color: var(--paper);
+  }
+  .anatomy__legend li.is-on span {
+    background: var(--volt);
+    border-color: var(--volt);
+    color: var(--volt-ink);
+  }
+  .anatomy__glance {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    z-index: 3;
+    display: grid;
+    justify-items: end;
+    translate: 0 -50%;
+    pointer-events: none;
+    transition: opacity 0.5s var(--ease), translate 0.6s var(--ease);
+  }
+  .anatomy__glance.is-off {
+    opacity: 0;
+    translate: 24px -50%;
+  }
+  .anatomy__glance dl {
+    display: grid;
+    gap: clamp(18px, 3.4svh, 34px);
+    width: min(290px, 24vw);
+  }
+  .anatomy__glance dl > div {
+    display: grid;
+    gap: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-2);
+  }
+  .anatomy__glance dt {
+    font: 780 clamp(30px, 2.6vw, 44px) / 1 var(--display);
+    font-stretch: 112%;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--paper);
+  }
+  .anatomy__glance dt span {
+    margin-left: 8px;
+    font: 500 12px/1 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--volt);
+  }
+  .anatomy__glance dd {
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+}
+/* not enough height for the index under the heading */
+@media (max-height: 620px) and (orientation: landscape) {
+  .anatomy__legend::before {
+    display: none;
+  }
+  .anatomy__legend {
+    gap: 8px;
+  }
+}
 
 .court-line {
   stroke: rgba(238, 240, 232, 0.5);

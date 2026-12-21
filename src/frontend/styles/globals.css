@@ -15,6 +15,13 @@
   unicode-range: U+20B9;
   font-display: swap;
 }
+/* Melete by Sora Sagano (DOT COLON), SIL OFL 1.1: the Aerovate wordmark */
+@font-face {
+  font-family: 'Melete';
+  src: url('./fonts/melete-700.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
 @font-face {
   font-family: 'Plex Mono';
   src: url('./fonts/plex-400.woff2') format('woff2');
@@ -333,9 +340,9 @@ button {
   min-height: 44px;
 }
 .nav__word {
-  font-weight: 800;
-  font-stretch: 125%;
-  letter-spacing: 0.08em;
+  font-family: 'Melete', 'Archivo', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   font-size: 17px;
 }
 .nav__links {
@@ -648,9 +655,6 @@ button {
 .loader__logo {
   width: min(78vw, 820px);
   height: min(26vw, 270px);
-}
-.loader__line {
-  color: var(--muted);
 }
 .loader__skip {
   position: absolute;

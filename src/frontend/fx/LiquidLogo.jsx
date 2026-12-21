@@ -23,19 +23,18 @@ const PRESET = {
   logoInteractStrength: 0.4,
 }
 
+// the Aerovate wordmark face (Melete Bold, declared in styles/globals.css)
+const WORD_FONT = (px) => `700 ${px}px Melete, Archivo, sans-serif`
+
 export function drawMark(ctx, w, h, { word = 'AEROVATE', glyph = true } = {}) {
   ctx.clearRect(0, 0, w, h)
   ctx.fillStyle = '#fff'
   ctx.textBaseline = 'alphabetic'
-  // wide cut of Archivo where the browser supports font-stretch on canvas
-  try {
-    ctx.fontStretch = 'expanded'
-  } catch (e) {}
   // size the word from its measured width so any name fits the canvas
-  ctx.font = '800 100px Archivo'
+  ctx.font = WORD_FONT(100)
   const per100 = ctx.measureText(word).width / 100
   const fontSize = Math.min(h * 0.62, (w * 0.9) / (per100 + (glyph ? 1.15 : 0)))
-  ctx.font = `800 ${fontSize}px Archivo`
+  ctx.font = WORD_FONT(fontSize)
   const tw = ctx.measureText(word).width
   const gw = glyph ? fontSize * 0.9 : 0
   const gap = glyph ? fontSize * 0.22 : 0
@@ -163,7 +162,7 @@ export default function LiquidLogo({ className, word = 'AEROVATE', glyph = true,
       resize()
       raf = requestAnimationFrame(frame)
     }
-    ;(document.fonts ? document.fonts.load('800 100px Archivo') : Promise.resolve()).then(start, start)
+    ;(document.fonts ? document.fonts.load(WORD_FONT(100)) : Promise.resolve()).then(start, start)
     const ro = new ResizeObserver(() => {
       canvas.width = 0 // force a redraw of the mark at the new size
       resize()

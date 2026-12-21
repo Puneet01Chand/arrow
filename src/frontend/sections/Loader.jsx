@@ -31,7 +31,6 @@ export default function Loader({ onLift }) {
       onAnimationComplete={() => phase === 'out' && setPhase('gone')}
     >
       <LiquidLogo className="loader__logo" running={phase === 'in'} />
-      <p className="loader__line mono">Feather shuttlecocks · tubes of 12</p>
       <button type="button" className="loader__skip link" onClick={() => setPhase('out')}>
         Skip intro
       </button>
